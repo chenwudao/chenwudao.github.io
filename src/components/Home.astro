@@ -104,8 +104,9 @@ const personJson = {
         <div class="intro" id="intro">
           <h1 id="name"><span lang="en">{profile.name}</span><span class="han" lang="zh-CN">{profile.nameZh}</span></h1>
           <div class="campus"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-university"/></svg>{t("华南理工大学 · 未来技术学院", "South China University of Technology")}</div>
-          <p class="degree">{english ? <span>Undergraduate in Data Science and Big Data Technology<br />School of Future Technology</span> : <span>数据科学与大数据技术专业本科生</span>}</p>
-          <p class="body-copy">{english ? <span>I study <strong>embodied AI</strong> and <strong>robot learning</strong>, with a focus on how robots use vision and touch to handle unfamiliar objects safely. I’m also interested in multi-agent collaboration and the reliability of multimodal models.</span> : <span>我研究<strong>具身智能</strong>与<strong>机器人学习</strong>，尤其关注机器人如何结合视觉和触觉，安全地操作陌生物体。我也对多智能体协作和多模态模型的可靠性感兴趣。</span>}</p>
+          <p class="degree">{t("数据科学与大数据技术 · 本科生 · 预计 2028 年毕业", "Data Science and Big Data Technology · Class of 2028")}</p>
+          <p class="body-copy">{english ? <span>I study <strong>perception and decision-making in embodied agents</strong>. When a robot encounters a new object, what can it infer from a camera, and when should touch change its next move? I work on these questions with vision-language-action models and real robots.</span> : <span>我研究<strong>具身智能体的感知与决策</strong>。面对从未见过的物体，机器人靠视觉能判断什么，又该在什么时候根据触觉改变动作？我在真实机器人上微调、部署视觉语言动作模型（VLA），探索这些问题。</span>}</p>
+          <p class="availability">{t("正在寻找远程或线下科研助理（RA）机会，计划于 2028 年攻读研究生。", "I’m looking for remote or on-site research assistant roles ahead of graduate study in 2028.")}</p>
           <div class="social">
             <a class="pill mail" href={"mailto:" + profile.email} title={profile.email}><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="email-full">{profile.email}</span><span class="email-short">{t("联系我", "Email me")}</span></a>
             <a class="pill github" href={profile.githubUrl} target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>GitHub</a>
@@ -117,12 +118,12 @@ const personJson = {
         <h2 id="research-title">{t("研究方向", "Research interests")}</h2>
         <div class="topics">
           <article class="topic">
-            <div class="heading"><svg class="icon" aria-hidden="true" viewBox="0 0 40 40"><use width="40" height="40" href="#i-arm"/></svg><h3>{t("机器人学习", "Robot learning")}</h3></div>
-            <p>{t("研究视觉语言动作模型（VLA）如何把已有的操作经验迁移到新物体和新任务上。", "How can vision-language-action (VLA) models adapt manipulation skills to new objects and tasks?")}</p>
+            <div class="heading"><svg class="icon" aria-hidden="true" viewBox="0 0 40 40"><use width="40" height="40" href="#i-arm"/></svg><h3>{t("VLA 与迁移学习", "VLA transfer")}</h3></div>
+            <p>{t("换一台机械臂或换一类物体，哪些操作经验可以沿用，哪些需要重新学习？", "Which manipulation skills can a vision-language-action policy reuse when the robot or the object changes?")}</p>
           </article>
           <article class="topic">
-            <div class="heading"><svg class="icon" aria-hidden="true" viewBox="0 0 40 40"><use width="40" height="40" href="#i-agents"/></svg><h3>{t("具身智能体", "Embodied agents")}</h3></div>
-            <p>{t("探索多个智能体如何共享各自的观察，在信息不完整时共同规划并协调行动。", "How can agents share what they see and coordinate their actions when each has only a partial view?")}</p>
+            <div class="heading"><svg class="icon" aria-hidden="true" viewBox="0 0 40 40"><use width="40" height="40" href="#i-agents"/></svg><h3>{t("多模态感知与决策", "Perception & action")}</h3></div>
+            <p>{t("视觉和触觉给出不同线索时，智能体如何利用已有经验和世界模型决定下一步？", "When vision and touch disagree, how can an agent use experience and world models to choose its next action?")}</p>
           </article>
           <article class="topic">
             <div class="heading"><svg class="icon" aria-hidden="true" viewBox="0 0 40 40"><use width="40" height="40" href="#i-shield"/></svg><h3>{t("多模态模型安全", "Multimodal safety")}</h3></div>
@@ -131,23 +132,67 @@ const personJson = {
         </div>
       </section>
       <section id="publications" class="section" aria-labelledby="pub-title">
-        <h2 id="pub-title">{t("发表论文", "Publications")}</h2>
+        <h2 id="pub-title">{t("论文与公开稿件", "Publications & manuscripts")}</h2>
         <article class="publication">
           <figure class="paper-picture"><Image id="touch-image" src={touch} width={720} alt={t("指尖接触电极的概念插画", "Concept illustration of a fingertip touching an electrode")} format="webp" quality={90} loading="lazy" /></figure>
           <div>
             <p class="venue">Array &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; 32, 101462</p>
             <h3 class="paper-title" lang="en"><a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.array.2026.101462">Multimodal physiological correlates and prediction of transcutaneous electrotactile perception thresholds</a></h3>
             <p class="authors" lang="en">Hongbo Yao, Chuhang Lin, <strong>Junxi Chen</strong>, Siyuan Li, Shaofeng Tan, Jane You, Qiwei Xiong, Haoqiang Hua, Lin Shu</p>
-            <p>{t("同样强度的电刺激，不同的人未必都能感觉到。我设计并实现了预测算法，结合生理信号、指尖几何特征和皮肤与电极的接触数据，估计个体的电触觉感知阈值。", "People differ in how much electrical stimulation they can feel. I developed prediction algorithms that combine physiological signals, fingertip geometry and skin–electrode measurements to estimate individual perception thresholds.")}</p>
+            <p>{t("我参与设计和实现电触觉感知阈值预测算法，结合身体成分、指尖形态和皮肤阻抗等信息，在 32 位受试者的 128 条手指记录上验证模型。对未见过的受试者，随机森林区分高低阈值的五折平均准确率为 72.86%。", "I helped design and validate a model that uses body measurements, fingertip shape and skin impedance to predict electrotactile sensitivity. On 128 finger records from 32 people, the random forest averaged 72.86% accuracy classifying high versus low thresholds for held-out participants.")}</p>
             <div class="links">
               <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://doi.org/10.1016/j.array.2026.101462"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg>{t("论文原文", "Paper")}</a>
-              <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/Electrotactility"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("分类与回归复现代码", "Classification and regression code")}</a>
+              <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/Electrotactility"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("复现代码", "Reproduction code")}</a>
+              <a class="line-link" href={localize("/blog/electrotactile-thresholds/", locale)}>{t("读懂两种评分 →", "How the scores differ →")}</a>
             </div>
           </div>
         </article>
+        <article class="publication second-paper">
+          <figure class="score-figure">
+            <figcaption>{t("平均定向攻击成功率", "Mean targeted success rate")}</figcaption>
+            <div class="score-row"><span>{t("商业模型", "Commercial")}</span><strong>51.0%</strong></div>
+            <div class="track" aria-hidden="true"><span style="width:51%"></span></div>
+            <div class="score-row"><span>{t("开源模型", "Open source")}</span><strong>92.0%</strong></div>
+            <div class="track" aria-hidden="true"><span style="width:92%"></span></div>
+            <small>{t("每组 3 个模型 · 100 对图像", "3 models per group · 100 image pairs")}</small>
+          </figure>
+          <div>
+            <p class="venue">{t("公开稿件 · 共同第一作者 · 录用结果待定", "Public manuscript · Co-first author · Decision pending")}</p>
+            <h3 class="paper-title" lang="en"><a href="https://github.com/chenwudao/CROA/blob/main/paper_icassp/CROA_ICASSP2027.pdf" target="_blank" rel="noopener noreferrer">CROA: Cross-Representation Optimal Alignment for Fine-Grained Targeted Transfer Attacks on MLLMs</a></h3>
+            <p class="authors" lang="en"><strong>Junxi Chen</strong>†, Max He†, Jiahao Zhang, Xiaoli Zhao, Jinyi Pang, Zuyi Li, Yilin Wu <span>· † {t("同等贡献", "Equal contribution")}</span></p>
+            <p>{t("同一张图像发生细微变化时，不同模型会把它描述成同一个错误目标吗？我们在六个多模态模型上分别检查整句语义和目标关键词，比较图像描述错误在不同模型间的迁移情况。", "Do different models describe a subtly altered image as the same unrelated target? We examined six multimodal models, scoring both the meaning of each caption and the target details it retained.")}</p>
+            <div class="links">
+              <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROA/blob/main/paper_icassp/CROA_ICASSP2027.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg>{t("公开稿件", "Manuscript")}</a>
+              <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROA"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("项目仓库", "Repository")}</a>
+              <a class="line-link" href={localize("/blog/croa-evaluation/", locale)}>{t("拆解平均值 →", "Inside the averages →")}</a>
+            </div>
+          </div>
+        </article>
+        {/* Add future articles here once their details are public. */}
+        <aside class="review-note" id="ongoing">
+          <div class="private-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Private</div>
+          <div><h3>{t("后续研究", "Ongoing research")}</h3>
+          <p>{t("部分工作仍在准备或匿名评审中。相应仓库保持私有，待可以公开时再补充论文和代码。", "I keep repositories for work in preparation or anonymous review private. I’ll add papers and code here when I can share them.")}</p></div>
+        </aside>
       </section>
       <section id="projects" class="section" aria-labelledby="projects-title">
-        <h2 id="projects-title">{t("开源项目", "Open-source projects")}</h2>
+        <h2 id="projects-title">{t("项目选摘", "Selected projects")}</h2>
+        <div class="rows fieldwork">
+          <article class="row">
+            <div class="when">{t("2025 年 10 月至今", "Oct 2025 – present")}</div>
+            <div class="row-content"><h3>{t("具身无人机 · 项目联合负责人", "Compound-rotor UAV · Project co-lead")}</h3>
+              <p>{t("我们的目标是在相同输入功率下提升飞行器的作业能力。我参与复旋构型设计，开发配套的视觉感知与周期控制算法。项目获广东省大学生创新创业训练计划立项。", "We are exploring how much work an aircraft can do at a fixed input power. I helped design the rotor configuration and developed vision and periodic control algorithms. The project received support from Guangdong’s undergraduate innovation program.")}</p>
+              <a class="line-link" href="https://github.com/chenwudao/chenwudao/tree/main/projects/compound-rotor-uav">{t("项目说明与评测思路 →", "Project and evaluation notes →")}</a>
+            </div>
+          </article>
+          <article class="row">
+            <div class="when">{t("2025 年 3 月 – 5 月", "Mar – May 2025")}</div>
+            <div class="row-content"><h3>{t("智能眼镜与混合现实示教 · 算法开发", "Smart glasses for mixed reality · Algorithm development")}</h3>
+              <p>{t("我设计了根据佩戴者眯眼程度估计目标距离的算法，为三维手势示教提供距离信息。项目产出一项发明专利。公开原型展示眼部特征模拟与回归建模，未包含完整示教系统。", "I designed a way to estimate viewing distance from a wearer’s squint for 3D gesture instruction. The project led to an invention patent. The public prototype covers simulated eye features and regression. The full teaching system remains unpublished.")}</p>
+              <a class="line-link" href="https://github.com/chenwudao/Auto-Glass-Model">{t("查看眼部建模原型 →", "Explore the modeling prototype →")}</a>
+            </div>
+          </article>
+        </div>
         <div class="duo">
           <a class="featured" href="https://github.com/chenwudao/Weave" target="_blank" rel="noopener noreferrer">
             <div class="diagram" aria-hidden="true"><svg viewBox="0 0 410 160" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg">
@@ -182,11 +227,10 @@ const personJson = {
           </a>
         </div>
         <details class="more">
-          <summary><span class="label">{t("其他开源项目", "More repositories")} <span class="count">(7)</span></span><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="vert" d="M12 5v14"/></svg></summary>
+          <summary><span class="label">{t("更多公开仓库", "More repositories")} <span class="count">(6)</span></span><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="vert" d="M12 5v14"/></svg></summary>
           <div class="repos">
             <a class="repo" href="https://github.com/chenwudao/NEFT-System" target="_blank" rel="noopener noreferrer"><strong>NEFT</strong><span class="descr">{t("在电量、载重和充电站约束下，比较新能源物流车队的调度策略。", "A simulator for comparing electric fleet dispatch policies under battery, payload and charging constraints.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/Battery-Digital-Twin" target="_blank" rel="noopener noreferrer"><strong>Battery Digital Twin</strong><span class="descr">{t("用电压、电流和表面温度估计 48 V 电池组的状态，模拟异常工况。", "A digital twin that estimates the state of a 48 V battery pack from voltage, current and surface temperature.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
-            <a class="repo" href="https://github.com/chenwudao/Auto-Glass-Model" target="_blank" rel="noopener noreferrer"><strong>Auto-Glass</strong><span class="descr">{t("用模拟数据演示眼轴长度等眼部指标的分析与预测。", "A demonstration of how to estimate ocular measurements such as axial length using simulated data.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/OpenMV-and-Searching-Car" target="_blank" rel="noopener noreferrer"><strong>OpenMV Searching Car</strong><span class="descr">{t("用 OpenMV 视觉模块识别通道，并提高小车对图像感兴趣区域的跟踪稳定性。", "An OpenMV vision system for detecting a passage and stabilizing the region of interest on a small robot car.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/SmartChatBot-Security-Gateway" target="_blank" rel="noopener noreferrer"><strong>SmartChatBot</strong><span class="descr">{t("基于 openGauss 的聊天数据网关，支持个人信息脱敏和操作审计。", "A chat gateway with personal data masking and audit logs built on openGauss.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/MetaUniverse-for-SCUT-GZIC" target="_blank" rel="noopener noreferrer"><strong>SCUT MetaUniverse</strong><span class="descr">{t("用虚幻引擎 5 搭建华南理工大学广州国际校区的虚拟交互场景。", "An interactive Unreal Engine 5 model of SCUT’s Guangzhou International Campus.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
@@ -197,37 +241,32 @@ const personJson = {
         <h2 id="exp-title">{t("教育与经历", "Education & experience")}</h2>
         <div class="rows">
           <article class="row">
-            <div class="when">{t("2024 年至今", "2024 – present")}</div>
-            <div class="row-content"><h3>{t("华南理工大学 · 未来技术学院", "South China University of Technology")}</h3><p>{t("数据科学与大数据技术专业，本科在读。", "B.Eng. student in Data Science and Big Data Technology, School of Future Technology.")}</p></div>
+            <div class="when">{t("2024 年 – 2028 年（预计）", "2024 – 2028 (expected)")}</div>
+            <div class="row-content"><h3>{t("华南理工大学 · 未来技术学院", "South China University of Technology")}</h3><p>{t("数据科学与大数据技术专业，本科在读。", "Undergraduate in Data Science and Big Data Technology, School of Future Technology.")}</p></div>
           </article>
           <article class="row">
-            <div class="when">{t("2026 年 7 月 – 11 月", "Jul – Nov 2026")}</div>
-            <div class="row-content"><h3>{t("华南理工大学 · 本科生科研", "Undergraduate researcher · South China University of Technology")}</h3><p>{t("从事机器人感知与智能体决策研究，并指导同学在真实机器人上运行智能体、微调和部署 VLA 模型。", "I studied robot perception and decision-making and helped students run agents on physical robots, fine-tune VLA models and deploy them.")}</p></div>
+            <div class="when">{t("2026 年 2 月 – 12 月", "Feb – Dec 2026")}</div>
+            <div class="row-content"><h3>{t("舒琳课题组 · 具身智能方向技术负责人（本科生）", "Undergraduate technical lead for embodied AI · Lin Shu’s group")}</h3>
+              <p>{t("我负责视触觉感知与智能体决策研究，指导研究生和本科生微调 VLA 模型，并在 Franka Research 3、Kinova Gen3 和 UF6 上部署。我也在 G2 和 Reachy 2 上做真机实验，参与绝影 X30 的 SLAM 与自主导航测试。", "I led work on vision, touch and robot decision-making, and mentored graduate and undergraduate students in fine-tuning and deploying VLA models on Franka Research 3, Kinova Gen3 and UF6 arms. I also ran experiments on G2 and Reachy 2 and helped test SLAM and navigation on the Jueying X30.")}</p>
+              <a class="line-link" href="https://github.com/chenwudao/chenwudao/tree/main/projects/robotics">{t("平台与实验记录 →", "Platforms and lab notes →")}</a>
+            </div>
           </article>
           <article class="row">
             <div class="when">{t("2026 年 2 月 – 4 月", "Feb – Apr 2026")}</div>
-            <div class="row-content"><h3>{t("广州鼎甲科技 · 研发实习", "Software R&D intern · Scutech, Guangzhou")}</h3><p>{t("在企业级数据备份与容灾领域参与软件开发。", "I contributed to software development at a company specializing in enterprise backup and disaster recovery.")}</p></div>
-          </article>
-        </div>
-        <div class="rows group">
-          <article class="row">
-            <div class="when">{t("科研项目", "Research projects")}</div>
-            <div class="row-content"><h3>{t("复合旋翼无人机 · 项目共同负责人", "Compound-rotor UAV · Project co-lead")}</h3><p>{t("参与复合旋翼无人机的结构设计，为新构型开发计算机视觉与周期飞行控制算法。项目获广东省大学生创新创业训练计划立项。", "I co-designed a compound-rotor aircraft and developed computer vision and periodic flight control algorithms for its new configuration. The project received support from Guangdong’s undergraduate innovation program.")}</p></div>
+            <div class="row-content"><h3>{t("广州鼎甲科技 · 研发工程师实习", "R&D engineering intern · Scutech, Guangzhou")}</h3><p>{t("参与企业级数据备份、恢复与容灾产品的功能设计，通过 GitLab 跟进需求和版本迭代。", "I contributed to feature design for enterprise backup, recovery and disaster recovery products and tracked development in GitLab.")}</p></div>
           </article>
           <article class="row">
-            <div class="spacer"></div><div class="row-content"><h3>{t("智能眼镜与混合现实示教 · 算法开发", "Smart glasses for mixed-reality instruction · Algorithm developer")}</h3><p>{t("为支持三维手势示教的智能眼镜开发测距算法，利用佩戴者眯眼时的眼部变化估计距离。", "I developed an algorithm that estimates distance from a wearer’s squint. The glasses show 3D hand gestures in mixed reality.")}</p></div>
-          </article>
-          <article class="row">
-            <div class="when">{t("真机经验", "Robotics hardware")}</div>
-            <div class="row-content">{t("我接触过 Franka Research 3、Kinova Gen3、UF6、Reachy、G2 和绝影 X30 等平台，也使用过 RealSense D455 相机和帕西尼触觉传感器。", "I’ve worked with the Franka Research 3, Kinova Gen3, UF6, Reachy, G2 and Jueying X30, as well as RealSense D455 cameras and PaXini tactile sensors.")}</div>
+            <div class="when">{t("工具与传感器", "Tools & sensors")}</div>
+            <div class="row-content">Python · C++ · Linux · PyTorch · openpi · LeRobot · ROS 2 · libfranka · OpenCV<br/>RealSense D455 · PaXini · AgileTact</div>
           </article>
         </div>
         <div class="row group">
           <h3 class="when">{t("荣誉与奖励", "Honors & awards")}</h3>
           <ul class="awards">
-            <li class="award"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-award"/></svg>{t("华南理工大学校级一等奖学金", "First-Class Scholarship, South China University of Technology")}</li>
-            <li class="award"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-award"/></svg>{t("亿纬锂能奖学金", "EVE Energy Scholarship")}</li>
-            <li class="award"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-award"/></svg>{t("美国大学生数学建模竞赛荣誉奖（MCM）", "Honorable Mention, Mathematical Contest in Modeling (MCM)")}</li>
+            <li class="award"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-award"/></svg>{t("华南理工大学校级一等奖学金 · 2026", "First-Class Scholarship, South China University of Technology · 2026")}</li>
+            <li class="award"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-award"/></svg>{t("亿纬锂能奖学金 · 2025", "EVE Energy Scholarship · 2025")}</li>
+            <li class="award"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-award"/></svg>{t("Kaggle ARC Prize 2026 · ARC-AGI-3 铜牌", "Bronze Medal, Kaggle ARC Prize 2026 · ARC-AGI-3")}</li>
+            <li class="award"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-award"/></svg>{t("美国大学生数学建模竞赛荣誉奖（MCM）· 2026", "Honorable Mention, Mathematical Contest in Modeling · 2026")}</li>
           </ul>
         </div>
       </section>
@@ -271,8 +310,6 @@ const personJson = {
           const hash = n ? '#' + sections[n].id : '';
           if (language.hash !== hash) language.hash = hash;
         }
-        // The route selects the language. Keep the blog's preference in sync.
-        try { localStorage.setItem('locale',root.lang==='en'?'en':'zh'); } catch {}
         activeSection();
         let queued=false;
         function handle(){

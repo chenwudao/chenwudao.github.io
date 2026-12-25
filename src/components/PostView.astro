@@ -33,7 +33,11 @@ const showUpdated = updated !== undefined && isoDay(updated) !== isoDay(post.dat
       }
     </p>
     {locale !== post.data.lang && <p class="lang-note">{tx(locale, ui.writtenIn)}</p>}
-    <p class="post-note">{tx(locale, ui.migrated)}</p>
+    {post.data.originalPath ? (
+      <p class="post-note">{tx(locale, ui.migrated)}</p>
+    ) : (
+      <h1 lang={post.data.lang}>{post.data.title}</h1>
+    )}
     {
       post.data.originalPath && (
         <p class="repo-id">
@@ -46,7 +50,7 @@ const showUpdated = updated !== undefined && isoDay(updated) !== isoDay(post.dat
         <p class="project-links">
           <a href={post.data.repoUrl} rel="noopener" target="_blank">
             {tx(locale, ui.relatedRepo)}
-            {post.data.repoLabel ? `: ${post.data.repoLabel}` : ""}
+            {post.data.repoLabel ? ` · ${post.data.repoLabel}` : ""}
             <span class="sr-only">, {tx(locale, ui.newTab)}</span>
           </a>
         </p>

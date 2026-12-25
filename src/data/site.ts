@@ -22,8 +22,8 @@ export const profile = {
     en: "South China University of Technology",
   } satisfies Localized,
   intro: {
-    zh: "陈俊西，华南理工大学未来技术学院本科生。研究兴趣包括具身智能、机器人学习和多模态模型安全。",
-    en: "Junxi Chen, undergraduate at South China University of Technology. Research interests include embodied AI, robot learning and multimodal safety.",
+    zh: "陈俊西，华南理工大学未来技术学院本科生。研究具身智能体的感知与决策、视觉语言动作模型和多模态安全。",
+    en: "Junxi Chen, undergraduate at South China University of Technology. I study perception and decision-making in embodied agents, vision-language-action models and multimodal safety.",
   } satisfies Localized,
 } as const;
 
@@ -32,6 +32,7 @@ export const nav = [
   { href: "/#research", label: { zh: "方向", en: "Research" } },
   { href: "/#publications", label: { zh: "论文", en: "Publications" } },
   { href: "/#projects", label: { zh: "项目", en: "Projects" } },
+  { href: "/#experience", label: { zh: "经历", en: "Experience" } },
   { href: "/blog/", label: { zh: "博客", en: "Blog" } },
   { href: "/#contact", label: { zh: "联系", en: "Contact" } },
 ] as const;
@@ -46,14 +47,14 @@ export const ui = {
   newTab: { zh: "在新标签页打开", en: "Opens in a new tab" },
   blogTitle: { zh: "博客", en: "Blog" },
   blogLead: {
-    zh: "主要记录项目和技术笔记。原来的文章都迁到了这里。",
-    en: "A blog mainly about projects and technical notes. Existing posts were moved here.",
+    zh: "我把论文里的数字拆开，记录怎样从数据和代码复核结论。这里也收录我做过的工程项目。",
+    en: "Notes on checking results against data and code, alongside projects I’ve built.",
   },
   posted: { zh: "发布于", en: "Posted" },
   updated: { zh: "更新于", en: "Updated" },
   writtenIn: {
-    zh: "正文为中文。",
-    en: "This note was written in Chinese. The original text is unchanged below.",
+    zh: "正文为英文。",
+    en: "This post is available in Chinese.",
   },
   migrated: {
     zh: "本文迁自旧博客，标题、日期和正文保持原样。",

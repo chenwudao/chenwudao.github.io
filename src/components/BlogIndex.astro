@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { slugOf } from "../lib/posts";
 import { ui, tx } from "../data/site";
 import { isoDay, localize, type Locale } from "../lib/locale";
 
@@ -25,10 +26,11 @@ const { locale, posts } = Astro.props;
           <li>
             <p class="date">
               <time datetime={post.data.pubDate.toISOString()}>{isoDay(post.data.pubDate)}</time>
+              {post.data.repoLabel && <span class="note-topic">{post.data.repoLabel}</span>}
             </p>
             <div>
               <h2 class="note-title">
-                <a href={localize(`/blog/${post.id}/`, locale)}>{post.data.title}</a>
+                <a href={localize(`/blog/${slugOf(post)}/`, locale)}>{post.data.title}</a>
               </h2>
               <p class="note-excerpt">{post.data.description}</p>
             </div>

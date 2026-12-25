@@ -1,22 +1,20 @@
 import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
+import { postsFor, slugOf } from "../lib/posts";
 import { profile } from "../data/site";
 import type { APIContext } from "astro";
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection("blog")).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-  );
+  const posts = await postsFor("zh");
 
   return rss({
     title: profile.name,
-    description: "A blog mainly about projects and technical notes.",
+    description: "陈俊西的研究与工程笔记 · Junxi Chen’s research and engineering notes",
     site: context.site ?? profile.site,
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
-      link: `/blog/${post.id}/`,
+      link: `/blog/${slugOf(post)}/`,
     })),
   });
 }

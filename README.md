@@ -26,12 +26,13 @@ npm run preview
 
 ## 改内容
 
-- [首页](src/components/Home.astro) 同时生成中英文版本，包含研究方向、发表论文、公开项目和经历。样式位于 [home.css](src/styles/home.css)。
+- [首页](src/components/Home.astro) 同时生成中英文版本，包含研究方向、发表论文、公开稿件、项目和经历。样式位于 [home.css](src/styles/home.css)。
 - [site.ts](src/data/site.ts) 维护共用的个人信息、博客导航和页面描述。
 - [插画](src/assets/) 在构建时转换为 WebP。机械臂与指尖插画为示意图。
-- 仅收录可公开的成果。
+- 后续研究在 `#ongoing` 处统一标为 Private。可以公开后，在该处的注释上方新增一条 `article.publication`，按发表状态给出公开链接。请同步更新 [GitHub 个人介绍](https://github.com/chenwudao/chenwudao)。
+- 页面源码、文件名、文章摘要、注释和提交记录同样公开。在研究可以公开之前，保留通用占位即可。
 
-博客是 Markdown，放在 [`src/content/blog/`](src/content/blog/)。新增一篇时沿用现有文章的 frontmatter：`title`、`description`、`pubDate`、`lang`。文件名会成为地址，例如 `src/content/blog/my-note.md` 对应 `/blog/my-note/`。
+博客是 Markdown，放在 [`src/content/blog/`](src/content/blog/)。新增一篇时沿用现有文章的 frontmatter：`title`、`description`、`pubDate`、`lang`。正文从二级标题开始，文章标题取自 frontmatter。中文使用 `my-note.md`，英文使用 `my-note-en.md`，两份分别设置 `lang` 为 `zh` 和 `en`，使用相同的发布日期。它们对应 `/blog/my-note/` 与 `/en/blog/my-note/`。文章只有一种语言时，两种界面都能阅读原文。RSS 中每篇只列一次。
 
 旧文《SCUT MetaUniverse(元宇宙虚拟交互平台搭建简易教学)》在 `src/content/blog/scut-metauniverse.md`。标题、日期和正文是从原来的 Hexo 页面迁过来的。
 
@@ -59,7 +60,7 @@ npm run build
 npm run preview
 ```
 
-Edit the bilingual homepage in `src/components/Home.astro` and the shared profile in `src/data/site.ts`. Blog posts live in `src/content/blog/`.
+Edit the bilingual homepage in `src/components/Home.astro` and the shared profile in `src/data/site.ts`. Blog posts live in `src/content/blog/`. Pair `name.md` with `name-en.md` for an English translation. Keep only a generic Private notice for unreleased work, including in source and metadata.
 
 ## Deployment
 

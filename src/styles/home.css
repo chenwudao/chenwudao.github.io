@@ -235,3 +235,29 @@ footer .line-link{font-size:.92rem;font-weight:540}
   .section article,.row,.featured,.topic,.publication{break-inside:avoid}
   h2,h3{break-after:avoid}html{font-size:12px}
 }
+
+.availability { margin-top:14px; max-width:32em; color:var(--blue); font-size:.96rem; line-height:1.62 }
+.second-paper { margin-top:36px; border-top:1px solid var(--line); padding-top:36px }
+.score-figure { padding:clamp(16px,1.8vw,24px); background:var(--light); border-radius:10px; font-size:.9rem; font-variant-numeric:tabular-nums }
+.score-figure figcaption { font-weight:600; color:var(--navy); line-height:1.4 }
+.score-figure small { display:block; line-height:1.5; margin-top:18px; color:var(--muted) }
+.score-row { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:13px 0 4px }
+.track { height:7px; background:#dbe6f8; border-radius:4px }
+.track span { display:block; height:100%; background:var(--blue); border-radius:inherit }
+.review-note { display:flex; align-items:baseline; gap:22px; margin-top:38px; padding:22px 0 0; border-top:1px solid var(--line) }
+.private-label { display:flex; align-items:center; gap:6px; color:var(--muted); font-weight:600; font-size:.9rem }
+.review-note h3 { font-size:1.02rem }
+.review-note p { margin-top:3px; color:var(--muted); font-size:.96rem }
+.fieldwork { margin-bottom:32px }
+.row-content .line-link { margin-top:7px; width:fit-content }
+.links { row-gap:10px }
+@media(max-width:960px) and (min-width:761px) {
+  .second-paper { grid-template-columns:29% 1fr }
+}
+@media(max-width:760px){
+  .second-paper { margin-top:26px; padding-top:24px }
+  .second-paper .score-figure { order:2; width:100%; padding:18px 22px }
+  .review-note { margin-top:24px; gap:7px; flex-direction:column }
+  .links { column-gap:16px }
+  .fieldwork { margin-bottom:24px }
+}

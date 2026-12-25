@@ -61,25 +61,6 @@ const personJson = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>
-      (function () {
-        var KEY = "locale";
-        try {
-          var saved = localStorage.getItem(KEY);
-          if (saved !== "zh" && saved !== "en") return;
-          var raw = location.pathname;
-          var leaf = raw.split("/").pop() || "";
-          if (leaf.indexOf(".") !== -1) return;
-          var path = raw.endsWith("/") ? raw : raw + "/";
-          var isEn = path === "/en/" || path.indexOf("/en/") === 0;
-          var bare = isEn ? path.slice(3) || "/" : path;
-          var target = saved === "en" ? (bare === "/" ? "/en/" : "/en" + bare) : bare;
-          if (target !== path && target !== raw) location.replace(target);
-        } catch (error) {
-          /* storage can be blocked; the language links still work */
-        }
-      })();
-    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     {!index && <meta name="robots" content="noindex" />}
@@ -116,29 +97,12 @@ const personJson = {
     </main>
     <Footer locale={locale} />
     <script is:inline>
-      (function () {
-        document.addEventListener("click", function (event) {
-          var target = event.target;
-          if (!target || !target.closest) return;
-          var link = target.closest("[data-set-locale]");
-          if (!link) return;
-          var next = link.getAttribute("data-set-locale");
-          if (next !== "zh" && next !== "en") return;
-          try {
-            localStorage.setItem("locale", next);
-          } catch (error) {
-            /* ignore */
-          }
-          if (location.hash && link.href) {
-            var url = new URL(link.href, location.origin);
-            if (!url.hash) {
-              event.preventDefault();
-              url.hash = location.hash;
-              location.href = url.toString();
-            }
-          }
+      // Preserve section anchors only when both translations share one.
+      for (const link of document.querySelectorAll('[data-set-locale]')) {
+        link.addEventListener('click', () => {
+          if (location.hash) link.hash = location.hash;
         });
-      })();
+      }
     </script>
   </body>
 </html>
