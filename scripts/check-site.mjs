@@ -33,11 +33,11 @@ for (const lang of localized) {
     if (!lang) assert.ok(feed.includes("/blog/" + slug + "/"), "Missing RSS link for " + slug);
     paths.add(route);
   }
-  for (const page of [home, list]) {
+  for (const [page, current] of [[home, lang + "index.html"], [list, lang + "blog/index.html"]]) {
     for (const [, href] of page.matchAll(/\shref="([^"]+)"/g)) {
       if ((!href.startsWith("/") && !href.startsWith("#")) || href.startsWith("//")) continue;
       const [path, hash] = href.split("#");
-      const file = path ? path.slice(1) + (path.endsWith("/") ? "index.html" : "") : lang + "index.html";
+      const file = path ? path.slice(1) + (path.endsWith("/") ? "index.html" : "") : current;
       assert.ok(existsSync(new URL(file, dist)), "Missing page " + file);
       if (hash) assert.ok(read(file).includes('id="' + hash + '"'), "Missing section " + href);
     }
