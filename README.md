@@ -42,7 +42,7 @@ npm run preview
 
 推送到 `main` 之后，[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 会执行 `npm ci` 和 `npm run build`，再用 GitHub Actions 发布到 GitHub Pages。
 
-仓库根目录的 `index.html` 只是切换完成前的说明页，不会进入构建结果。构建产物在 `dist/`，由 Actions 上传，不要把它提交进 Git。
+仓库根目录的 `index.html` 只是切换完成前的说明页，不会进入构建结果。`npm run build` 完成后自动检查中英文路由、首页和博客导航、私有占位与 RSS。构建产物在 `dist/`，由 Actions 上传，不要把它提交进 Git。
 
 ## Local development
 

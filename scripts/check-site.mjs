@@ -1,0 +1,53 @@
+// Validate the generated site without contacting external sites.
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import assert from "node:assert/strict";
+
+const dist = new URL("../dist/", import.meta.url);
+const read = path => readFileSync(new URL(path, dist), "utf8");
+const paths = new Set();
+const localized = ["", "en/"];
+const pathsIn = dir => readdirSync(new URL(dir, dist), { withFileTypes: true })
+  .filter(entry => entry.isDirectory())
+  .map(entry => entry.name).sort();
+
+const slugs = pathsIn("blog/");
+assert.deepEqual(pathsIn("en/blog/"), slugs, "Blog languages must share routes");
+const feed = read("rss.xml");
+for (const lang of localized) {
+  const home = read(lang + "index.html");
+  const list = read(lang + "blog/index.html");
+  for (const slug of slugs) {
+    const route = lang + "blog/" + slug + "/";
+    const post = read(route + "index.html");
+    assert.ok(list.includes('href="/' + route + '"'), "Missing blog link to " + route);
+    assert.equal((post.match(/<h1[ >]/g) ?? []).length, 1, "Check the title of " + route);
+    assert.ok(post.includes('href="/' + (lang ? "" : "en/") + "blog/" + slug + '/"'), "Missing translation link on " + route);
+    const source = "src/content/blog/" + slug + (lang ? "-en" : "") + ".md";
+    if (existsSync(source)) {
+      const title = readFileSync(source, "utf8").match(/^title:\s*"([^"]+)"/m)?.[1];
+      if (title && !/[&<>]/.test(title)) {
+        assert.ok(list.includes(title), "Wrong index title for " + route);
+        assert.ok(post.includes(title), "Wrong article title for " + route);
+      }
+    }
+    if (!lang) assert.ok(feed.includes("/blog/" + slug + "/"), "Missing RSS link for " + slug);
+    paths.add(route);
+  }
+  for (const page of [home, list]) {
+    for (const [, href] of page.matchAll(/\shref="([^"]+)"/g)) {
+      if ((!href.startsWith("/") && !href.startsWith("#")) || href.startsWith("//")) continue;
+      const [path, hash] = href.split("#");
+      const file = path ? path.slice(1) + (path.endsWith("/") ? "index.html" : "") : lang + "index.html";
+      assert.ok(existsSync(new URL(file, dist)), "Missing page " + file);
+      if (hash) assert.ok(read(file).includes('id="' + hash + '"'), "Missing section " + href);
+    }
+  }
+  // The Private notice is plain text. Never turn it into a repository link.
+  const notice = home.match(/<aside[^>]*id="ongoing"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+  if (notice !== undefined) {
+    assert.ok(notice.includes("Private"));
+    assert.doesNotMatch(notice, /<a\b|https?:\/\//i);
+  }
+}
+assert.equal((feed.match(/<item>/g) ?? []).length, slugs.length, "RSS should list each post once");
+console.log("Checked both homepages, blog indexes, " + paths.size + " article routes, private notices and RSS.");

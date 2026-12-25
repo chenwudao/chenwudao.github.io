@@ -96,13 +96,5 @@ const personJson = {
       <slot />
     </main>
     <Footer locale={locale} />
-    <script is:inline>
-      // Preserve section anchors only when both translations share one.
-      for (const link of document.querySelectorAll('[data-set-locale]')) {
-        link.addEventListener('click', () => {
-          if (location.hash) link.hash = location.hash;
-        });
-      }
-    </script>
   </body>
 </html>
