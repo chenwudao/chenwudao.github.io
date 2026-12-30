@@ -3,13 +3,13 @@ title: "读 CROA 的结果表，先把 51% 拆开看"
 description: "同样的 100 对图像，三款模型的结果从 7% 到 90%。我用一个例子说明为什么要同时读分模型结果和目标关键词召回率。"
 pubDate: 2026-12-25T11:00:00+08:00
 lang: zh
-repoUrl: https://github.com/chenwudao/CROA
+repoUrl: https://github.com/chenwudao/CROAttack
 repoLabel: CROA
 ---
 
 一张图的描述里出现了「球」，是否就意味着模型描述出了目标图里的「小孩在草地上踢球」？评测图像描述时，命中一个词和说对整件事可能给出不同的答案。
 
-我是 [CROA 公开稿件](https://github.com/chenwudao/CROA/blob/main/paper_icassp/CROA_ICASSP2027.pdf)的共同第一作者。我们用 100 对源图和目标图，研究不同多模态模型的图像描述会在多大程度上转向同一个指定目标。下面是我读这组实验结果的顺序。
+我是 [CROA 公开稿件](https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf)的共同第一作者。我们用 100 对源图和目标图，研究不同多模态模型的图像描述会在多大程度上转向同一个指定目标。下面是我读这组实验结果的顺序。
 
 ## 先看平均值的分母
 
@@ -32,4 +32,4 @@ repoLabel: CROA
 
 我会同时写明图像对数量、模型范围和指标，并保留逐模型结果。若想复核方法之间的差距，同组、同指标下的最强对照分别为 47.7% 和 85.0%，对应的平均成功率差为 3.3 和 7.0 个百分点。
 
-[公开稿件与结果表](https://github.com/chenwudao/CROA/tree/main/paper_icassp) · [项目说明](https://github.com/chenwudao/CROA)
+[公开稿件与结果表](https://github.com/chenwudao/CROAttack/tree/main/paper_icassp) · [项目说明](https://github.com/chenwudao/CROAttack)

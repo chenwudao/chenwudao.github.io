@@ -5,8 +5,8 @@ pubDate: 2026-01-19T14:11:22+08:00
 updatedDate: 2026-01-19T14:26:29+08:00
 lang: zh
 originalPath: /2026/01/19/ScutMetaU/
-repoUrl: https://github.com/chenwudao/MetaUniverse-for-SCUT-GZIC
-repoLabel: MetaUniverse-for-SCUT-GZIC
+repoUrl: https://github.com/chenwudao/MetaUniverse-GZIC
+repoLabel: MetaUniverse-GZIC
 ---
 
 # SCUT MetaUniverse - 元宇宙虚拟交互平台搭建简易教学

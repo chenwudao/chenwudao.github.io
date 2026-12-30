@@ -1,14 +1,16 @@
-# Junxi Chen · 陈俊西
+# Junxi Chen · 个人主页与研究博客
 
-个人主页和博客的源码。线上地址仍然是 [https://chenwudao.github.io](https://chenwudao.github.io)。
+[中文主页](https://chenwudao.github.io/) · [English site](https://chenwudao.github.io/en/) · [中文开发指南](#zh) · [English guide](#local-development)
 
-原来的 Hexo 静态导出已经换成 Astro 工程。首页是个人介绍；旧博文在 `/blog`，会继续更新。
+这里用 Astro 构建陈俊西的个人主页和研究博客。中英文首页共用组件，文章按语言配对，构建时检查导航、跨语言链接和 RSS。
 
-Source for the personal site and blog. The public URL stays [https://chenwudao.github.io](https://chenwudao.github.io).
+This Astro site shares one homepage component across two languages. The build checks navigation, paired article routes and the RSS feed before deployment to GitHub Pages.
+
+<a id="zh"></a>
 
 ## 本地开发
 
-需要 Node.js 22。
+使用 Node.js 22，与部署环境保持一致。
 
 ```bash
 npm ci
@@ -46,7 +48,7 @@ npm run preview
 
 ## Local development
 
-Node.js 22.
+Use Node.js 22 to match the deployment workflow.
 
 ```bash
 npm ci
@@ -65,3 +67,6 @@ Edit the bilingual homepage in `src/components/Home.astro` and the shared profil
 ## Deployment
 
 Pushes to `main` run `.github/workflows/deploy.yml` (`npm ci`, `npm run build`, GitHub Pages).
+
+
+The post-build [site check](scripts/check-site.mjs) validates both homepages, article routes, language links, private notices and RSS. Publish the generated `dist/` directory through Actions. The root `index.html` is a legacy placeholder.

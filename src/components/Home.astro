@@ -158,12 +158,12 @@ const personJson = {
           </figure>
           <div>
             <p class="venue">{t("公开稿件 · 共同第一作者 · 录用结果待定", "Public manuscript · Co-first author · Decision pending")}</p>
-            <h3 class="paper-title" lang="en"><a href="https://github.com/chenwudao/CROA/blob/main/paper_icassp/CROA_ICASSP2027.pdf" target="_blank" rel="noopener noreferrer">CROA: Cross-Representation Optimal Alignment for Fine-Grained Targeted Transfer Attacks on MLLMs</a></h3>
+            <h3 class="paper-title" lang="en"><a href="https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf" target="_blank" rel="noopener noreferrer">CROA: Cross-Representation Optimal Alignment for Fine-Grained Targeted Transfer Attacks on MLLMs</a></h3>
             <p class="authors" lang="en"><strong>Junxi Chen</strong>†, Max He†, Jiahao Zhang, Xiaoli Zhao, Jinyi Pang, Zuyi Li, Yilin Wu <span>· † {t("同等贡献", "Equal contribution")}</span></p>
             <p>{t("同一张图像发生细微变化时，不同模型会把它描述成同一个错误目标吗？我们在六个多模态模型上分别检查整句语义和目标关键词，比较图像描述错误在不同模型间的迁移情况。", "Do different models describe a subtly altered image as the same unrelated target? We examined six multimodal models, scoring both the meaning of each caption and the target details it retained.")}</p>
             <div class="links">
-              <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROA/blob/main/paper_icassp/CROA_ICASSP2027.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg>{t("公开稿件", "Manuscript")}</a>
-              <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROA"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("项目仓库", "Repository")}</a>
+              <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg>{t("公开稿件", "Manuscript")}</a>
+              <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROAttack"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("项目仓库", "Repository")}</a>
               <a class="line-link" href={localize("/blog/croa-evaluation/", locale)}>{t("拆解平均值 →", "Inside the averages →")}</a>
             </div>
           </div>
@@ -188,7 +188,7 @@ const personJson = {
             <div class="when">{t("2025 年 3 月 – 5 月", "Mar – May 2025")}</div>
             <div class="row-content"><h3>{t("智能眼镜与混合现实示教 · 算法开发", "Smart glasses for mixed reality · Algorithm development")}</h3>
               <p>{t("我开发的测距算法根据佩戴者的眯眼程度估计目标距离，用于三维手势示教。项目产出一项发明专利。公开原型展示眼部特征模拟与回归建模，未包含完整示教系统。", "I designed a way to estimate viewing distance from a wearer’s squint for 3D gesture instruction. The project led to an invention patent. The public prototype covers simulated eye features and regression. The full teaching system remains unpublished.")}</p>
-              <a class="line-link" href="https://github.com/chenwudao/Auto-Glass-Model">{t("查看眼部建模原型 →", "Explore the modeling prototype →")}</a>
+              <a class="line-link" href="https://github.com/chenwudao/AutoGlass">{t("查看眼部建模原型 →", "Explore the modeling prototype →")}</a>
             </div>
           </article>
         </div>
@@ -206,11 +206,11 @@ const personJson = {
     </g></svg></div>
             <div class="text">
               <h3>Weave</h3>
-              <p>{t("面向科研的本地 AI 工作区。把论文中的证据连到研究假设，再将假设拆成实验任务。重新打开项目时，可以接着上次的记录继续实验。", "A local AI workspace for research. Trace a hypothesis back to a paper, turn it into an experiment and resume from the last saved run.")}</p>
+              <p>{t("本地优先的 AI 项目工作区。把任务交给不同的 Bot，再从实验结果追溯到原始证据。内置需求预测示例可离线查看。", "A local-first AI workspace. Delegate tasks to project Bots and trace results back to the evidence in a built-in forecasting example.")}</p>
               <span class="line-link"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("查看仓库", "View on GitHub")}</span>
             </div>
           </a>
-          <a class="featured" href="https://github.com/chenwudao/afanasy-image-lab" target="_blank" rel="noopener noreferrer">
+          <a class="featured" href="https://github.com/chenwudao/ImageNexus" target="_blank" rel="noopener noreferrer">
             <div class="diagram" aria-hidden="true"><svg viewBox="0 0 410 160" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg">
         <defs><pattern id="t-dots" patternUnits="userSpaceOnUse" width="10" height="10"><circle cx="3" cy="3" r=".8" fill="#7594c7" opacity=".43" stroke="none"/></pattern></defs>
         <rect fill="url(#t-dots)" width="410" height="160" stroke="none"/><path d="M59 26h85v89H59Z" fill="#dfebff"/><path d="M53 33h85v89H53Z" fill="#f1f7ff"/><rect x="46" y="40" width="85" height="89" rx="2" fill="white"/>
@@ -226,13 +226,15 @@ const personJson = {
           </a>
         </div>
         <details class="more">
-          <summary><span class="label">{t("更多公开仓库", "More repositories")} <span class="count">(6)</span></span><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="vert" d="M12 5v14"/></svg></summary>
+          <summary><span class="label">{t("更多公开仓库", "More repositories")} <span class="count">(8)</span></span><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="vert" d="M12 5v14"/></svg></summary>
           <div class="repos">
+            <a class="repo" href="https://github.com/chenwudao/RunAhead-G1" target="_blank" rel="noopener noreferrer"><strong>RunAhead G1</strong><span class="descr">{t("在 MuJoCo 中比较宇树 G1 的奔跑恢复能力，可回放关节轨迹并核对 500 条赛道的配对成绩。", "Compare G1 running recovery across 500 simulated courses and replay joint trajectories.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
+            <a class="repo" href="https://github.com/chenwudao/Embodied-Adapters" target="_blank" rel="noopener noreferrer"><strong>Embodied Adapters</strong><span class="descr">{t("用合成数据检查相机视角、动作含义与观测时序是否匹配。", "Check camera mappings, action semantics and observation timing with synthetic robot data.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/NEFT-System" target="_blank" rel="noopener noreferrer"><strong>NEFT</strong><span class="descr">{t("在电量、载重和充电站约束下，比较新能源物流车队的调度策略。", "A simulator for comparing electric fleet dispatch policies under battery, payload and charging constraints.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/Battery-Digital-Twin" target="_blank" rel="noopener noreferrer"><strong>Battery Digital Twin</strong><span class="descr">{t("用电压、电流和表面温度估计 48 V 电池组的状态，模拟异常工况。", "A digital twin that estimates the state of a 48 V battery pack from voltage, current and surface temperature.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
-            <a class="repo" href="https://github.com/chenwudao/OpenMV-and-Searching-Car" target="_blank" rel="noopener noreferrer"><strong>OpenMV Searching Car</strong><span class="descr">{t("用 OpenMV 视觉模块识别通道，并提高小车对图像感兴趣区域的跟踪稳定性。", "An OpenMV vision system for detecting a passage and stabilizing the region of interest on a small robot car.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
-            <a class="repo" href="https://github.com/chenwudao/SmartChatBot-Security-Gateway" target="_blank" rel="noopener noreferrer"><strong>SmartChatBot</strong><span class="descr">{t("基于 openGauss 的聊天数据网关，支持个人信息脱敏和操作审计。", "A chat gateway with personal data masking and audit logs built on openGauss.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
-            <a class="repo" href="https://github.com/chenwudao/MetaUniverse-for-SCUT-GZIC" target="_blank" rel="noopener noreferrer"><strong>SCUT MetaUniverse</strong><span class="descr">{t("用虚幻引擎 5 搭建华南理工大学广州国际校区的虚拟交互场景。", "An interactive Unreal Engine 5 model of SCUT’s Guangzhou International Campus.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
+            <a class="repo" href="https://github.com/chenwudao/DoubleROI-OpenMV" target="_blank" rel="noopener noreferrer"><strong>DoubleROI-OpenMV</strong><span class="descr">{t("通道识别小车的 STM32 控制代码，以及用双层感兴趣区域稳定识别的 OpenMV 设计笔记。", "STM32 control firmware for a robot car and notes on stabilizing OpenMV detections with nested regions of interest.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
+            <a class="repo" href="https://github.com/chenwudao/SmartChatBot-SecurityGateway" target="_blank" rel="noopener noreferrer"><strong>SmartChatBot</strong><span class="descr">{t("用 FastAPI 和 PostgreSQL 演示聊天消息的脱敏、拦截与审计。", "A FastAPI and PostgreSQL prototype for masking personal data, filtering messages and reviewing audit logs.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
+            <a class="repo" href="https://github.com/chenwudao/MetaUniverse-GZIC" target="_blank" rel="noopener noreferrer"><strong>SCUT MetaUniverse</strong><span class="descr">{t("用虚幻引擎 5 搭建华南理工大学广州国际校区的虚拟交互场景。", "An interactive Unreal Engine 5 model of SCUT’s Guangzhou International Campus.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/FTP-Server" target="_blank" rel="noopener noreferrer"><strong>FTP Server</strong><span class="descr">{t("基于 C++ 和 ACE Reactor 实现常用 FTP 命令。", "An implementation of basic FTP commands using C++ and the ACE Reactor pattern.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
         </details>
       </section>
