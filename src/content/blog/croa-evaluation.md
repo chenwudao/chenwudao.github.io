@@ -9,7 +9,7 @@ repoLabel: CROA
 
 一张图的描述里出现了「球」，是否就意味着模型描述出了目标图里的「小孩在草地上踢球」？评测图像描述时，命中一个词和说对整件事可能给出不同的答案。
 
-我是 [CROA 公开稿件](https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf)的共同第一作者。我们用 100 对源图和目标图，研究不同多模态模型的图像描述会在多大程度上转向同一个指定目标。下面是我读这组实验结果的顺序。
+我是 [CROA 公开稿件](https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf)的第一作者。我们用 100 对源图和目标图，研究不同多模态模型的图像描述会在多大程度上转向同一个指定目标。下面是我读这组实验结果的顺序。
 
 ## 先看平均值的分母
 

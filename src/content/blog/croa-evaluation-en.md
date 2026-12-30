@@ -9,7 +9,7 @@ repoLabel: CROA
 
 Suppose a caption mentions a ball. Has it described a child kicking a ball on grass? The answer depends on whether we are measuring word coverage or judging the meaning of the whole caption.
 
-I’m a co-first author of the [CROA manuscript](https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf). With 100 source–target image pairs, we studied how often different multimodal models produced descriptions matching a chosen target. Here is how I read the results.
+I’m the first author of the [CROA manuscript](https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf). With 100 source–target image pairs, we studied how often different multimodal models produced descriptions matching a chosen target. Here is how I read the results.
 
 ## Unpacking the mean
 
