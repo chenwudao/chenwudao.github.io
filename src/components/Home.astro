@@ -157,33 +157,45 @@ const personJson = {
             <small>{t("每组 3 个模型 · 100 对图像", "3 models per group · 100 image pairs")}</small>
           </figure>
           <div>
-            <p class="venue">{t("第一作者 · 目标会议 ICASSP 2027 · 公开稿件，录用结果待定", "First author · Target venue: ICASSP 2027 · Public manuscript, decision pending")}</p>
+            <p class="venue">{t("共同第一作者 · 公开稿件", "Co-first Author · Public manuscript")}</p>
             <h3 class="paper-title" lang="en"><a href="https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf" target="_blank" rel="noopener noreferrer">CROA: Cross-Representation Optimal Alignment for Fine-Grained Targeted Transfer Attacks on MLLMs</a></h3>
             <p class="authors" lang="en"><strong>Junxi Chen</strong>†, Max He†, Jiahao Zhang, Xiaoli Zhao, Jinyi Pang, Zuyi Li, Yilin Wu <span>· † {t("同等贡献", "Equal contribution")}</span></p>
-            <p>{t("同一张图像发生细微变化时，不同模型会把它描述成同一个错误目标吗？我们在六个多模态模型上分别检查整句语义和目标关键词，比较图像描述错误在不同模型间的迁移情况。", "Do different models describe a subtly altered image as the same unrelated target? We examined six multimodal models, scoring both the meaning of each caption and the target details it retained.")}</p>
+            <p>{t("同一处图像扰动，能否让不同模型都描述出指定目标的细节？我们在六个多模态大模型上测试了 100 对源图与目标图，分别衡量整句语义与目标关键词的匹配程度，分析细粒度定向攻击如何跨模型迁移。", "Can the same image perturbation steer different models toward the details of a chosen target? We tested fine-grained targeted transfer across six multimodal language models on 100 source–target image pairs, scoring both caption meaning and target keywords.")}</p>
             <div class="links">
-              <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg>{t("公开稿件", "Manuscript")}</a>
-              <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROAttack"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("项目仓库", "Repository")}</a>
+              <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg>{t("论文", "Paper")}</a>
+              <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROAttack"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("代码", "Code")}</a>
               <a class="line-link" href={localize("/blog/croa-evaluation/", locale)}>{t("拆解平均值 →", "Inside the averages →")}</a>
             </div>
           </div>
         </article>
-        {/* Add future articles here once their details are public. */}
-        <aside class="review-note" id="ongoing">
-          <div class="private-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Private</div>
-          <div>
-            <h3>{t("已投稿研究", "Submitted work")}</h3>
-            <p>{t("两篇论文均暂无 arXiv 预印本，论文与代码暂不公开。", "Neither has an arXiv preprint. The manuscripts and code remain private.")}</p>
-            <article style="margin-top: 1.25rem">
-              <h3>TacBound · {t("易损物体的视触觉抓取", "Visuotactile control for fragile objects")}</h3>
-              <p><strong>{t("第一作者 · 已投稿至 CVPR 2027", "First author · Submitted to CVPR 2027")}</strong> · {t("抓起纸杯时，夹得太松会滑落，太紧又会压瘪杯壁。我将接触前的视觉估计与抓取过程中的指尖触觉结合，让机器人在保持原有动作策略不变的情况下调整握力，并在不同机械臂上验证了这套方法。", "A loose grip lets a paper cup slip, while a tight one can crush it. I combined visual estimates before contact with fingertip feedback during the grasp to adjust grip force while keeping the motion policy frozen. I evaluated the approach across several robot arms.")}</p>
-            </article>
-            <article style="margin-top: 1.25rem">
-              <h3>IS-Attack · {t("多模态模型的视觉编码器鲁棒性", "Vision encoder robustness in multimodal models")}</h3>
-              <p><strong>{t("第一作者 · 已投稿至 CVPR 2027", "First author · Submitted to CVPR 2027")}</strong> · {t("视觉编码器受到干扰后，模型会漏掉图像细节，还是会凭空描述物体？我在三种开源模型上比较了六种视觉编码器配置，分别评估图像描述、视觉问答和物体幻觉。", "When visual features are perturbed, does a model miss details or describe objects that are absent? I compared six vision encoder configurations across three open models, evaluating captioning, visual question answering and object hallucination separately.")}</p>
-            </article>
-          </div>
-        </aside>
+        <div id="ongoing">
+          <article class="publication manuscript" id="tacbound">
+            <div class="paper-meta">
+              <h3 lang="en">TacBound</h3>
+              <p class="venue">{t("第一作者 · 研究论文", "First Author · Research Manuscript")}</p>
+            </div>
+            <div>
+              <h4 class="paper-title" lang="en">TacBound: Uncertainty-Aware Visuotactile Supervision for Fragile Manipulation with Frozen VLAs</h4>
+              <p>{t("夹起一颗生鸡蛋，握力太小会滑落，太大又会压破蛋壳。TacBound 在接触前用视觉估计所需握力和形变参考值，抓取后根据指尖触觉调整握力，保持原有 VLA 策略参数不变。我们在 Franka Research 3 上测试了这套方法，公开了代码和 50 段真机演示，包含成功和失败案例。", "How can a robot pick up a raw egg without dropping or cracking it? Before contact, TacBound uses vision to estimate the grip force needed and set a deformation reference. During transport, it adjusts the grip using fingertip feedback while keeping the VLA policy frozen. We tested it on a Franka Research 3 and released the code and 50 real-robot clips, including successes and failures.")}</p>
+              <div class="links">
+                <a class="line-link" href="https://github.com/chenwudao/Tacbound" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("代码", "Code")}</a>
+                <a class="line-link" href="https://github.com/chenwudao/Tacbound/blob/main/demos/README.md" target="_blank" rel="noopener noreferrer">{t("真机演示", "Demo")} →</a>
+                <a class="line-link" href="https://github.com/chenwudao/Tacbound/blob/main/demos/videos/04_novel_object_egg/egg_03_tacbound_intact.mp4" target="_blank" rel="noopener noreferrer">{t("生鸡蛋抓放", "Egg placement")} →</a>
+              </div>
+            </div>
+          </article>
+          <article class="publication manuscript" id="is-attack">
+            <div class="paper-meta">
+              <h3 lang="en">IS-Attack</h3>
+              <p class="venue">{t("第一作者 · 研究论文", "First Author · Research Manuscript")}</p>
+            </div>
+            <div>
+              <h4 class="paper-title">{t("多模态大模型的视觉编码器鲁棒性", "Vision encoder robustness in multimodal large language models")}</h4>
+              <p>{t("视觉特征受到干扰时，模型会漏掉图像细节，还是会描述并不存在的物体？我在三种开源多模态大模型上比较了六种视觉编码器配置，分别评估图像描述、视觉问答和物体幻觉。", "When visual features are perturbed, does a model miss details or describe objects that are absent? I compared six vision encoder configurations across three open multimodal models, evaluating image captioning, visual question answering and object hallucination separately.")}</p>
+              <p class="availability-note">{t("论文与代码暂未公开。", "The manuscript and code are not public.")}</p>
+            </div>
+          </article>
+        </div>
       </section>
       <section id="projects" class="section" aria-labelledby="projects-title">
         <h2 id="projects-title">{t("项目选摘", "Selected projects")}</h2>

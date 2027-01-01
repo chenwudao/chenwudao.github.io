@@ -244,10 +244,10 @@ footer .line-link{font-size:.92rem;font-weight:540}
 .score-row { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:13px 0 4px }
 .track { height:7px; background:#dbe6f8; border-radius:4px }
 .track span { display:block; height:100%; background:var(--blue); border-radius:inherit }
-.review-note { display:flex; align-items:baseline; gap:22px; margin-top:38px; padding:22px 0 0; border-top:1px solid var(--line) }
-.private-label { display:flex; align-items:center; gap:6px; color:var(--muted); font-weight:600; font-size:.9rem }
-.review-note h3 { font-size:1.02rem }
-.review-note p { margin-top:3px; color:var(--muted); font-size:.96rem }
+.manuscript { align-items:start; border-top:1px solid var(--line); margin-top:32px; padding-top:32px }
+.manuscript .paper-title { margin:0 0 12px }
+.paper-meta h3 { font:500 1.65rem/1.25 var(--serif); margin-bottom:6px }
+.availability-note { color:var(--muted); font-size:.95rem; margin-top:12px }
 .fieldwork { margin-bottom:32px }
 .row-content .line-link { margin-top:7px; width:fit-content }
 .links { row-gap:10px }
@@ -257,7 +257,7 @@ footer .line-link{font-size:.92rem;font-weight:540}
 @media(max-width:760px){
   .second-paper { margin-top:26px; padding-top:24px }
   .second-paper .score-figure { order:2; width:100%; padding:18px 22px }
-  .review-note { margin-top:24px; gap:7px; flex-direction:column }
+  .manuscript { margin-top:24px; padding-top:24px; gap:10px }
   .links { column-gap:16px }
   .fieldwork { margin-bottom:24px }
 }

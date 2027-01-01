@@ -42,12 +42,21 @@ for (const lang of localized) {
       if (hash) assert.ok(read(file).includes('id="' + hash + '"'), "Missing section " + href);
     }
   }
-  // The Private notice is plain text. Never turn it into a repository link.
-  const notice = home.match(/<aside[^>]*id="ongoing"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
-  if (notice !== undefined) {
-    assert.ok(notice.includes("Private"));
-    assert.doesNotMatch(notice, /<a\b|https?:\/\//i);
+  // Check each research entry independently, including which resources are public.
+  const entry = id => {
+    const match = home.match(new RegExp('<article[^>]*id="' + id + '"[^>]*>([\\s\\S]*?)</article>'));
+    assert.ok(match, "Missing research entry " + id);
+    const html = match[1];
+    assert.ok(html.includes(lang ? "First Author · Research Manuscript" : "第一作者 · 研究论文"));
+    assert.doesNotMatch(html, /submitted|submission|under review|投稿|审稿|在投|openreview\.net/i);
+    return html;
+  };
+  const robot = entry("tacbound");
+  const code = "https://github.com/chenwudao/Tacbound";
+  for (const path of ["", "/blob/main/demos/README.md"]) {
+    assert.ok(robot.includes('href="' + code + path + '"'), "Missing public resource " + path);
   }
+  assert.doesNotMatch(entry("is-attack"), /<a\b|https?:\/\//i);
 }
 assert.equal((feed.match(/<item>/g) ?? []).length, slugs.length, "RSS should list each post once");
-console.log("Checked both homepages, blog indexes, " + paths.size + " article routes, private notices and RSS.");
+console.log("Checked both homepages, blog indexes, " + paths.size + " article routes, public research links and RSS.");
