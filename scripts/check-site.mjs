@@ -42,6 +42,11 @@ for (const lang of localized) {
       if (hash) assert.ok(read(file).includes('id="' + hash + '"'), "Missing section " + href);
     }
   }
+  const person = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(person.knowsAbout.length, 4);
+  for (const topic of person.knowsAbout) {
+    assert.ok(home.includes("<h3>" + topic + "</h3>"), "Missing visible interest " + topic);
+  }
   // Check each research entry independently, including which resources are public.
   const entry = id => {
     const match = home.match(new RegExp('<article[^>]*id="' + id + '"[^>]*>([\\s\\S]*?)</article>'));

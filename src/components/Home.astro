@@ -19,6 +19,12 @@ const pageDescription = tx(locale, profile.intro);
 const zhHref = new URL("/", Astro.site);
 const enHref = new URL("/en/", Astro.site);
 const canonical = english ? enHref : zhHref;
+const interests = [
+  t("具身智能与视觉语言动作模型", "Embodied AI and Vision-Language-Action Models"),
+  t("多模态人工智能安全与鲁棒性", "Multimodal AI Safety and Robustness"),
+  t("视触觉感知与机器人操作", "Visuotactile Perception and Robotic Manipulation"),
+  t("智能体的高效推理与推断", "Efficient Agent Reasoning and Inference"),
+];
 const personJson = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -32,6 +38,7 @@ const personJson = {
     name: profile.affiliation.en,
   },
   sameAs: [profile.githubUrl],
+  knowsAbout: interests,
 };
 ---
 
@@ -75,6 +82,10 @@ const personJson = {
     <symbol id="i-arm" viewBox="0 0 40 40">
     <path d="M4 36h21M7 36v-2.5a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V36M10 21l-3-8.5M15.7 18.5l-2.6-7M13 6l14.3 6.4m-17.5.1L25 19m8-1.1v4.4m-7-3.2v3.2m-2.5 6.9-1-3.7 3.5-3.2h7l3.3 3.2-.7 4"/>
     <circle cx="9" cy="9" r="4.5"/><circle cx="14.4" cy="23.7" r="4.8"/><circle cx="29.5" cy="15.7" r="4"/><circle cx="14.4" cy="23.7" r="1" fill="currentColor" stroke="none"/><path d="M26 32.5v4h7v-4l-3.5-2Z" stroke-width="1.6"/></symbol>
+    <symbol id="i-touch" viewBox="0 0 40 40">
+      <path d="M15 20V9a4 4 0 0 1 8 0v10l8 3a5 5 0 0 1 3 5l-2 8H15L6 24a3 3 0 0 1 4-4l5 4v-4Z"/>
+      <path d="M10 7a10 10 0 0 0 0 7m18-7a10 10 0 0 1 0 7M5 5a15 15 0 0 0 0 11m28-11a15 15 0 0 1 0 11"/>
+    </symbol>
     <symbol id="i-agents" viewBox="0 0 40 40"><circle cx="20" cy="7" r="4.5"/><circle cx="7.5" cy="30" r="4.5"/><circle cx="32.5" cy="30" r="4.5"/><path d="M8 21a13 13 0 0 1 5-8M27 13a13 13 0 0 1 5 8M15 34q5 2.5 10 0m-5-22.5V16m-8.7 11.5 4.5-2.7m12.8 2.7-4.4-2.7"/><path d="m20 16 5 3v6l-5 3-5-3v-6Zm0 6v6m-5-9 5 3 5-3"/></symbol>
     <symbol id="i-shield" viewBox="0 0 40 40"><path d="M20 3C15 6.3 11.2 7.3 6 8.5v9C6 26.5 11.5 33 20 37c8.5-4 14-10.5 14-19.5v-9C28.8 7.3 25 6.3 20 3Z"/><path d="M11 19.5q9-12 18 0-9 12-18 0Z"/><circle cx="20" cy="19.5" r="3"/></symbol>
     </svg>
@@ -105,7 +116,7 @@ const personJson = {
           <h1 id="name"><span lang="en">{profile.name}</span><span class="han" lang="zh-CN">{profile.nameZh}</span></h1>
           <div class="campus"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-university"/></svg>{t("华南理工大学 · 未来技术学院", "South China University of Technology")}</div>
           <p class="degree">{t("数据科学与大数据技术 · 本科生 · 预计 2028 年毕业", "Data Science and Big Data Technology · Class of 2028")}</p>
-          <p class="body-copy">{english ? <span>I study <strong>perception and decision-making in embodied agents</strong>. When a robot encounters a new object, what can it infer from a camera, and when should touch change its next move? I work on these questions with vision-language-action models and real robots.</span> : <span>我研究<strong>具身智能体的感知与决策</strong>。面对从未见过的物体，机器人靠视觉能判断什么，又该在什么时候根据触觉改变动作？我在真实机器人上微调、部署视觉语言动作模型（VLA），探索这些问题。</span>}</p>
+          <p class="body-copy">{english ? <span>My research focuses on <strong>Trustworthy and Efficient Embodied Intelligence</strong>. I work with vision-language-action models and real robots to study when a robot should trust what it sees, adjust its grip by touch, or spend more time reasoning before acting.</span> : <span>我研究<strong>可信与高效的具身智能</strong>。面对陌生物体，机器人何时可以相信视觉判断，何时需要根据触觉调整握力，又该花多少时间推理？我在真实机器人上微调和部署视觉语言动作模型（VLA），探索这些问题。</span>}</p>
           <p class="availability">{t("正在寻找远程或线下科研助理（RA）机会，计划于 2028 年攻读研究生。", "I’m looking for remote or on-site research assistant roles ahead of graduate study in 2028.")}</p>
           <div class="social">
             <a class="pill mail" href={"mailto:" + profile.email} title={profile.email}><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="email-full">{profile.email}</span><span class="email-short">{t("联系我", "Email me")}</span></a>
@@ -118,16 +129,20 @@ const personJson = {
         <h2 id="research-title">{t("研究方向", "Research interests")}</h2>
         <div class="topics">
           <article class="topic">
-            <div class="heading"><svg class="icon" aria-hidden="true" viewBox="0 0 40 40"><use width="40" height="40" href="#i-arm"/></svg><h3>{t("VLA 与迁移学习", "VLA transfer")}</h3></div>
-            <p>{t("换一台机械臂或换一类物体，哪些操作经验可以沿用，哪些需要重新学习？", "Which manipulation skills can a vision-language-action policy reuse when the robot or the object changes?")}</p>
+            <div class="heading"><svg class="icon" aria-hidden="true" viewBox="0 0 40 40"><use width="40" height="40" href="#i-arm"/></svg><h3>{interests[0]}</h3></div>
+            <p>{t("换一台机械臂或换一类物体，视觉语言动作模型学到的哪些操作技能还能沿用？", "Which skills can a vision-language-action policy reuse when the robot or the object changes?")}</p>
           </article>
           <article class="topic">
-            <div class="heading"><svg class="icon" aria-hidden="true" viewBox="0 0 40 40"><use width="40" height="40" href="#i-agents"/></svg><h3>{t("多模态感知与决策", "Perception & action")}</h3></div>
-            <p>{t("视觉和触觉给出不同线索时，智能体如何利用已有经验和世界模型决定下一步？", "When vision and touch disagree, how can an agent use experience and world models to choose its next action?")}</p>
+            <div class="heading"><svg class="icon" aria-hidden="true" viewBox="0 0 40 40"><use width="40" height="40" href="#i-shield"/></svg><h3>{interests[1]}</h3></div>
+            <p>{t("图像中的细微变化会让模型看漏什么？同样的误判会出现在其他模型上吗？", "What does a model miss when an image changes slightly? Do the same errors transfer to other models?")}</p>
           </article>
           <article class="topic">
-            <div class="heading"><svg class="icon" aria-hidden="true" viewBox="0 0 40 40"><use width="40" height="40" href="#i-shield"/></svg><h3>{t("多模态模型安全", "Multimodal safety")}</h3></div>
-            <p>{t("关注视觉输入的细微变化如何影响模型对场景的理解，以及机器人接下来的决策。", "How do small changes in visual input affect a model’s interpretation of a scene and a robot’s next decision?")}</p>
+            <div class="heading"><svg class="icon" aria-hidden="true" viewBox="0 0 40 40"><use width="40" height="40" href="#i-touch"/></svg><h3>{interests[2]}</h3></div>
+            <p>{t("抓取易损物体时，机器人如何结合视觉估计和指尖反馈，在防滑和防损之间调节握力？", "How can a robot combine vision and touch to hold a fragile object without letting it slip or crushing it?")}</p>
+          </article>
+          <article class="topic">
+            <div class="heading"><svg class="icon" aria-hidden="true" viewBox="0 0 40 40"><use width="40" height="40" href="#i-agents"/></svg><h3>{interests[3]}</h3></div>
+            <p>{t("智能体什么时候需要多想一步，什么时候可以直接行动？我关注推理开销、响应时间与决策质量之间的关系。", "When should an agent spend more time reasoning before it acts? I’m interested in how extra computation affects latency and decision quality.")}</p>
           </article>
         </div>
       </section>

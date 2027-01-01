@@ -22,8 +22,8 @@ export const profile = {
     en: "South China University of Technology",
   } satisfies Localized,
   intro: {
-    zh: "陈俊西，华南理工大学未来技术学院本科生。研究具身智能体的感知与决策、视觉语言动作模型和多模态安全。",
-    en: "Junxi Chen, undergraduate at South China University of Technology. I study perception and decision-making in embodied agents, vision-language-action models and multimodal safety.",
+    zh: "陈俊西，华南理工大学未来技术学院本科生。研究可信与高效的具身智能，关注视觉语言动作模型、多模态安全、视触觉操作与智能体推理。",
+    en: "Junxi Chen, undergraduate at South China University of Technology. Research on trustworthy and efficient embodied intelligence, multimodal safety, visuotactile manipulation and agent reasoning.",
   } satisfies Localized,
 } as const;
 
@@ -74,7 +74,7 @@ export const ui = {
   website: { zh: "个人网站", en: "Website" },
   rss: { zh: "订阅", en: "RSS" },
   footer: {
-    zh: "机器人学习与具身智能",
-    en: "Robot learning and embodied AI",
+    zh: "可信与高效的具身智能",
+    en: "Trustworthy and Efficient Embodied Intelligence",
   },
 } as const;
