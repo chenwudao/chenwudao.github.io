@@ -2,6 +2,7 @@
 title: "读 CROA 的结果表，先把 51% 拆开看"
 description: "同样的 100 对图像，三款模型的结果从 7% 到 90%。我用一个例子说明为什么要同时读分模型结果和目标关键词召回率。"
 pubDate: 2026-12-25T11:00:00+08:00
+updatedDate: 2027-01-02T00:36:00+08:00
 lang: zh
 repoUrl: https://github.com/chenwudao/CROAttack
 repoLabel: CROA

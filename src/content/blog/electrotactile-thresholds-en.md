@@ -2,6 +2,7 @@
 title: "How the same predictions scored 72.86% and 81.31%"
 description: "A walkthrough of participant splits, boundary cases and fold averages in our study of electrotactile perception thresholds."
 pubDate: 2026-12-25T10:00:00+08:00
+updatedDate: 2027-01-02T00:36:00+08:00
 lang: en
 repoUrl: https://github.com/chenwudao/Electrotactility
 repoLabel: Electrotactility

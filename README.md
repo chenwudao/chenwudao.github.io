@@ -31,7 +31,7 @@ npm run preview
 - [首页](src/components/Home.astro) 同时生成中英文版本，包含研究方向、发表论文、公开稿件、项目和经历。样式位于 [home.css](src/styles/home.css)。
 - [site.ts](src/data/site.ts) 维护共用的个人信息、博客导航和页面描述。
 - [插画](src/assets/) 在构建时转换为 WebP。机械臂与指尖插画为示意图。
-- `#ongoing` 中的每项研究单独标明公开范围。仅链接可匿名访问的资源，未公开的材料保留纯文字说明。请同步更新 [GitHub 个人介绍](https://github.com/chenwudao/chenwudao)。
+- `#ongoing` 中的每项研究单独标明公开范围。仅链接可匿名访问的资源，未公开材料只写公开摘要，可链接本站独立的科普图解。请同步更新 [GitHub 个人介绍](https://github.com/chenwudao/chenwudao)。
 - 页面源码、文件名、文章摘要、注释和提交记录同样公开。在研究可以公开之前，保留通用占位即可。
 
 博客是 Markdown，放在 [`src/content/blog/`](src/content/blog/)。新增一篇时沿用现有文章的 frontmatter：`title`、`description`、`pubDate`、`lang`。正文从二级标题开始，文章标题取自 frontmatter。中文使用 `my-note.md`，英文使用 `my-note-en.md`，两份分别设置 `lang` 为 `zh` 和 `en`，使用相同的发布日期。它们对应 `/blog/my-note/` 与 `/en/blog/my-note/`。文章只有一种语言时，两种界面都能阅读原文。RSS 中每篇只列一次。
@@ -62,7 +62,7 @@ npm run build
 npm run preview
 ```
 
-Edit the bilingual homepage in `src/components/Home.astro` and the shared profile in `src/data/site.ts`. Blog posts live in `src/content/blog/`. Pair `name.md` with `name-en.md` for an English translation. List public resources for each project individually in `#ongoing`. Check each link while signed out. Omit private URLs from the source and metadata.
+Edit the bilingual homepage in `src/components/Home.astro` and the shared profile in `src/data/site.ts`. Blog posts live in `src/content/blog/`. Pair `name.md` with `name-en.md` for an English translation. List public resources for each project individually in `#ongoing`. Check each link while signed out. An internal explainer can accompany a public summary. Omit private URLs from the source and metadata.
 
 ## Deployment
 

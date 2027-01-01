@@ -1,0 +1,29 @@
+---
+import type { Locale } from "../lib/locale";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const project = "https://zihengxu-xukespear.github.io/research/psi0/#demo";
+---
+
+<figure class="visit">
+  <a href={project} target="_blank" rel="noopener noreferrer">
+    <img src="https://zihengxu-xukespear.github.io/assets/psi0/transfer.jpg?v=21s"
+      width="720" height="1280" loading="lazy" referrerpolicy="no-referrer"
+      alt={zh ? "WholeDex 真机演示中，宇树 G1 用右手抓取桌上的茄子" : "A physical Unitree G1 grasping an eggplant in the WholeDex demonstration"} />
+  </a>
+  <figcaption>
+    <strong>{zh ? "实验室参访 · 真机操作" : "Lab visit · Physical G1"}</strong>
+    {zh ? "我曾到访这个实验室。图中是 Ziheng Xu 的 WholeDex 项目，G1 正将茄子抓起放入盒中。RunAhead 的测试全部在仿真中完成。" : "I visited this lab. This still comes from Ziheng Xu’s WholeDex demonstration of a G1 moving an eggplant into a box. All RunAhead tests took place in simulation."}
+    <a href={project} target="_blank" rel="noopener noreferrer">{zh ? "图片与视频来自 Ziheng Xu · WholeDex ↗" : "Image and video by Ziheng Xu · WholeDex ↗"}</a>
+  </figcaption>
+</figure>
+<style>
+  .visit { display:flex; align-items:center; gap:1.15rem; margin:0; min-width:0; font:inherit }
+  .visit > a { flex:0 0 32%; max-width:9rem; align-self:center }
+  .visit img { display:block; width:100%; height:auto; border-radius:8px }
+  figcaption { font-size:.93rem; color:var(--muted); line-height:1.65; overflow-wrap:anywhere }
+  strong { display:block; margin-bottom:.4rem; color:var(--navy,var(--ink)); font-size:1.04rem }
+  figcaption a { display:block; margin-top:.5rem; font-weight:600; font-size:.88rem }
+  @media(max-width:480px){ .visit{ gap:.85rem } figcaption{ font-size:.88rem } }
+</style>

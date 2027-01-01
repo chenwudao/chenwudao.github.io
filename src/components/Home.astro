@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import G1Visit from "./G1Visit.astro";
 import arm from "../assets/robot.png";
 import touch from "../assets/fingertip.png";
 import { profile, tx, ui } from "../data/site";
@@ -158,7 +159,7 @@ const personJson = {
             <div class="links">
               <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://doi.org/10.1016/j.array.2026.101462"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg>{t("论文原文", "Paper")}</a>
               <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/Electrotactility"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("复现代码", "Reproduction code")}</a>
-              <a class="line-link" href={localize("/blog/electrotactile-thresholds/", locale)}>{t("读懂两种评分 →", "How the scores differ →")}</a>
+              <a class="line-link" href={localize("/blog/electrotactile-thresholds/", locale)}>{t("评分演示 →", "Try the scoring demo →")}</a>
             </div>
           </div>
         </article>
@@ -179,23 +180,26 @@ const personJson = {
             <div class="links">
               <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg>{t("论文", "Paper")}</a>
               <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROAttack"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("代码", "Code")}</a>
-              <a class="line-link" href={localize("/blog/croa-evaluation/", locale)}>{t("拆解平均值 →", "Inside the averages →")}</a>
+              <a class="line-link" href={localize("/blog/croa-evaluation/", locale)}>{t("交互图表 →", "Explore the scores →")}</a>
             </div>
           </div>
         </article>
         <div id="ongoing">
           <article class="publication manuscript" id="tacbound">
             <div class="paper-meta">
-              <h3 lang="en">TacBound</h3>
+              <a class="trial" href={localize("/blog/tacbound/", locale)}>
+                <img src="/media/egg.jpg" width="720" height="270" loading="lazy" alt={t("TacBound 抓取生鸡蛋", "TacBound picking up an egg")} />
+                <span>▶ {t("真机回放", "Robot replay")} · 0:46</span>
+              </a>
               <p class="venue">{t("第一作者 · 研究论文", "First Author · Research Manuscript")}</p>
             </div>
             <div>
-              <h4 class="paper-title" lang="en">TacBound: Uncertainty-Aware Visuotactile Supervision for Fragile Manipulation with Frozen VLAs</h4>
+              <h3 class="paper-title" lang="en">TacBound: Uncertainty-Aware Visuotactile Supervision for Fragile Manipulation with Frozen VLAs</h3>
               <p>{t("夹起一颗生鸡蛋，握力太小会滑落，太大又会压破蛋壳。TacBound 在接触前用视觉估计所需握力和形变参考值，抓取后根据指尖触觉调整握力，保持原有 VLA 策略参数不变。我们在 Franka Research 3 上测试了这套方法，公开了代码和 50 段真机演示，包含成功和失败案例。", "How can a robot pick up a raw egg without dropping or cracking it? Before contact, TacBound uses vision to estimate the grip force needed and set a deformation reference. During transport, it adjusts the grip using fingertip feedback while keeping the VLA policy frozen. We tested it on a Franka Research 3 and released the code and 50 real-robot clips, including successes and failures.")}</p>
               <div class="links">
+                <a class="line-link" href={localize("/blog/tacbound/", locale)}>{t("项目页", "Project Page")}</a>
                 <a class="line-link" href="https://github.com/chenwudao/Tacbound" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("代码", "Code")}</a>
                 <a class="line-link" href="https://github.com/chenwudao/Tacbound/blob/main/demos/README.md" target="_blank" rel="noopener noreferrer">{t("真机演示", "Demo")} →</a>
-                <a class="line-link" href="https://github.com/chenwudao/Tacbound/blob/main/demos/videos/04_novel_object_egg/egg_03_tacbound_intact.mp4" target="_blank" rel="noopener noreferrer">{t("生鸡蛋抓放", "Egg placement")} →</a>
               </div>
             </div>
           </article>
@@ -207,6 +211,9 @@ const personJson = {
             <div>
               <h4 class="paper-title">{t("多模态大模型的视觉编码器鲁棒性", "Vision encoder robustness in multimodal large language models")}</h4>
               <p>{t("视觉特征受到干扰时，模型会漏掉图像细节，还是会描述并不存在的物体？我在三种开源多模态大模型上比较了六种视觉编码器配置，分别评估图像描述、视觉问答和物体幻觉。", "When visual features are perturbed, does a model miss details or describe objects that are absent? I compared six vision encoder configurations across three open multimodal models, evaluating image captioning, visual question answering and object hallucination separately.")}</p>
+              <div class="links">
+                <a class="line-link" href={localize("/blog/vision-encoder-evaluation/", locale)}>{t("评测任务图解 →", "Explore the evaluation tasks →")}</a>
+              </div>
               <p class="availability-note">{t("论文与代码暂未公开。", "The manuscript and code are not public.")}</p>
             </div>
           </article>
@@ -214,6 +221,19 @@ const personJson = {
       </section>
       <section id="projects" class="section" aria-labelledby="projects-title">
         <h2 id="projects-title">{t("项目选摘", "Selected projects")}</h2>
+        <article id="runahead" class="g1">
+          <div>
+            <h3>RunAhead G1 · {t("奔跑恢复仿真", "Running recovery in simulation")}</h3>
+            <p>{t("在同一批 500 条 MuJoCo 赛道上比较两版控制器。V15 比 V5 多完赛 22 条，二者共同完赛时 V15 稍慢。", "I compared two controllers on 500 paired MuJoCo courses. V15 finished 22 more courses than V5 and ran slightly slower on the courses both finished.")}</p>
+            <video controls playsinline preload="none" width="1280" height="720" poster="/media/g1.png" src="/media/g1.mp4" aria-label={t("G1 仿真侧推恢复回放", "G1 simulation replay after a sideways push")}></video>
+            <div class="links">
+              <a class="line-link" href="https://github.com/chenwudao/RunAhead-G1">{t("代码", "Code")}</a>
+              <a class="line-link" href={localize("/blog/runahead-g1/", locale)}>{t("仿真记录 →", "Simulation notes →")}</a>
+              <a class="line-link" href="/media/joints.html">{t("关节回放 →", "Joint replay (中文) →")}</a>
+            </div>
+          </div>
+          <G1Visit locale={locale} />
+        </article>
         <div class="rows fieldwork">
           <article class="row">
             <div class="when">{t("2025 年 10 月至今", "Oct 2025 – present")}</div>
@@ -263,15 +283,14 @@ const personJson = {
           </a>
         </div>
         <details class="more">
-          <summary><span class="label">{t("更多公开仓库", "More repositories")} <span class="count">(8)</span></span><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="vert" d="M12 5v14"/></svg></summary>
+          <summary><span class="label">{t("更多公开仓库", "More repositories")} <span class="count">(7)</span></span><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="vert" d="M12 5v14"/></svg></summary>
           <div class="repos">
-            <a class="repo" href="https://github.com/chenwudao/RunAhead-G1" target="_blank" rel="noopener noreferrer"><strong>RunAhead G1</strong><span class="descr">{t("在 MuJoCo 中比较宇树 G1 的奔跑恢复能力，可回放关节轨迹并核对 500 条赛道的配对成绩。", "Compare G1 running recovery across 500 simulated courses and replay joint trajectories.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/Embodied-Adapters" target="_blank" rel="noopener noreferrer"><strong>Embodied Adapters</strong><span class="descr">{t("用合成数据检查相机视角、动作含义与观测时序是否匹配。", "Check camera mappings, action semantics and observation timing with synthetic robot data.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/NEFT-System" target="_blank" rel="noopener noreferrer"><strong>NEFT</strong><span class="descr">{t("在电量、载重和充电站约束下，比较新能源物流车队的调度策略。", "A simulator for comparing electric fleet dispatch policies under battery, payload and charging constraints.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/Battery-Digital-Twin" target="_blank" rel="noopener noreferrer"><strong>Battery Digital Twin</strong><span class="descr">{t("用电压、电流和表面温度估计 48 V 电池组的状态，模拟异常工况。", "A digital twin that estimates the state of a 48 V battery pack from voltage, current and surface temperature.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/DoubleROI-OpenMV" target="_blank" rel="noopener noreferrer"><strong>DoubleROI-OpenMV</strong><span class="descr">{t("通道识别小车的 STM32 控制代码，以及用双层感兴趣区域稳定识别的 OpenMV 设计笔记。", "STM32 control firmware for a robot car and notes on stabilizing OpenMV detections with nested regions of interest.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/SmartChatBot-SecurityGateway" target="_blank" rel="noopener noreferrer"><strong>SmartChatBot</strong><span class="descr">{t("用 FastAPI 和 PostgreSQL 演示聊天消息的脱敏、拦截与审计。", "A FastAPI and PostgreSQL prototype for masking personal data, filtering messages and reviewing audit logs.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
-            <a class="repo" href="https://github.com/chenwudao/MetaUniverse-GZIC" target="_blank" rel="noopener noreferrer"><strong>SCUT MetaUniverse</strong><span class="descr">{t("用虚幻引擎 5 搭建华南理工大学广州国际校区的虚拟交互场景。", "An interactive Unreal Engine 5 model of SCUT’s Guangzhou International Campus.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
+            <a class="repo" href={localize("/blog/scut-metauniverse/", locale)}><strong>SCUT MetaUniverse</strong><span class="descr">{t("用虚幻引擎 5 搭建华南理工大学广州国际校区的虚拟交互场景。", "Explore the portal logic in our Unreal Engine 5 campus walkthrough.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
             <a class="repo" href="https://github.com/chenwudao/FTP-Server" target="_blank" rel="noopener noreferrer"><strong>FTP Server</strong><span class="descr">{t("基于 C++ 和 ACE Reactor 实现常用 FTP 命令。", "An implementation of basic FTP commands using C++ and the ACE Reactor pattern.")}</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
         </details>
       </section>

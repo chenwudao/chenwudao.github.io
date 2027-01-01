@@ -2,6 +2,7 @@
 title: "What the 51% average in CROA leaves out"
 description: "On the same 100 image pairs, three model scores ranged from 7% to 90%. Here is how I read the two metrics in our results table."
 pubDate: 2026-12-25T11:00:00+08:00
+updatedDate: 2027-01-02T00:36:00+08:00
 lang: en
 repoUrl: https://github.com/chenwudao/CROAttack
 repoLabel: CROA

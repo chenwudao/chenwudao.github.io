@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import PostDemo from "./PostDemo.astro";
+import { slugOf } from "../lib/posts";
 import { ui, tx } from "../data/site";
 import { isoDay, localize, type Locale } from "../lib/locale";
 
@@ -59,6 +61,7 @@ const showUpdated = updated !== undefined && isoDay(updated) !== isoDay(post.dat
   </header>
   <div class="post-layout">
     <article class="prose" lang={post.data.lang === "zh" ? "zh-CN" : "en"}>
+      <PostDemo slug={slugOf(post)} locale={locale} />
       <slot />
     </article>
     {

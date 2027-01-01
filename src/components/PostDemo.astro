@@ -1,0 +1,145 @@
+---
+import { previews } from "../data/media";
+import { tx } from "../data/site";
+import type { Locale } from "../lib/locale";
+import G1Visit from "./G1Visit.astro";
+
+interface Props { slug: string; locale: Locale }
+const { slug, locale } = Astro.props;
+const t = (zh: string, en: string) => locale === "zh" ? zh : en;
+const preview = previews[slug];
+const video = slug === "tacbound" ? "egg" : slug === "runahead-g1" ? "g1" : null;
+const scores = [
+  { label: t("商业模型", "Commercial"), models: ["GPT-5", "Gemini-3.5-FL", "Claude-4.5-H"], rates: [90, 56, 7] },
+  { label: t("开源模型", "Open source"), models: ["LLaVA", "Qwen2.5", "InternVL3"], rates: [95, 85, 96] },
+];
+const tasks = [
+  [t("图像描述", "Captioning"), t("机械臂正在靠近一颗橘子。描述需要同时交代物体和动作。", "A gripper is reaching toward a tangerine. The caption needs both the object and the action.")],
+  [t("视觉问答", "Visual question answering"), t("夹爪下方有几颗水果？图中可见一颗。", "How many pieces of fruit are below the gripper? One is visible.")],
+  [t("物体幻觉", "Object hallucination"), t("橘子下面有盘子吗？图中没有盘子。即便水果名称正确，凭空出现的盘子也是一个独立错误。", "Is there a plate under the fruit? No plate is visible. A caption can identify the fruit correctly and still invent a plate.")],
+];
+---
+
+{preview && (
+  <div class="demo" id="demo">
+    {video ? (
+      <figure>
+        <video controls playsinline preload="none" poster={preview.src} src={"/media/" + video + ".mp4"}
+          width={video === "egg" ? 720 : 1280} height={video === "egg" ? 270 : 720}
+          aria-label={tx(locale,preview.alt)}>
+          <a href={"/media/" + video + ".mp4"}>{t("打开视频", "Open video")}</a>
+        </video>
+        <figcaption>{video === "egg"
+          ? t("TacBound 真机录像 · 左侧为基座相机，右侧为腕部相机。以两倍速回放一次完整的抓取和放置。", "TacBound on a physical robot · Base camera on the left, wrist camera on the right. One pick-and-place trial at 2× speed.")
+          : t("RunAhead · MuJoCo 仿真半速回放。右上角是 ROS 2 记录的左膝目标角与反馈角。", "RunAhead · MuJoCo simulation at half speed. The inset shows the target and measured left-knee angles recorded through ROS 2.")}</figcaption>
+      </figure>
+    ) : (
+      <div class="interactive">
+        <a class="art" href={preview.src} target="_blank" rel="noopener noreferrer"><img src={preview.src} alt={tx(locale,preview.alt)} /></a>
+        <div class="controls">
+          {slug === "croa-evaluation" && (
+            <>
+              <strong>{t("查看各模型的成功率", "Compare targeted success rates")}</strong>
+              <div class="switches">
+                {scores.map(({label}, i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-group={i}>{label}</button>)}
+              </div>
+              <div aria-live="polite">
+                {scores.map(({models, rates}, i) => (
+                  <div data-series={i} hidden={i !== 0}>
+                    {models.map((name, j) => (
+                      <div class="rate"><span>{name}</span><meter min="0" max="100" value={rates[j]} aria-label={name}></meter><b>{rates[j]}%</b></div>
+                    ))}
+                    <p>{t("三模型均值", "Three-model mean")} · <strong>{(rates.reduce((a,b) => a+b,0)/3).toFixed(1)}%</strong></p>
+                  </div>
+                ))}
+              </div>
+              <small>{t("每个模型均使用相同的 100 对图像。点击图表查看原图。", "All models saw the same 100 pairs. Open the chart for the full figure.")}</small>
+            </>
+          )}
+          {slug === "electrotactile-thresholds" && (
+            <>
+              <label for="threshold">{t("实测阈值", "Measured threshold")} · <output id="pulse" for="threshold">155 μs</output></label>
+              <input type="range" id="threshold" min="120" max="190" step="1" value="155" />
+              <small>{t("固定预测为高阈值，拖动滑块改变实测值。", "Keep the prediction high and vary the measured value.")}</small>
+              <div class="outcomes" aria-live="polite" data-yes={t("得分", "Correct")} data-no={t("不得分", "Incorrect")}>
+                <p>{t("严格评分", "Strict")} <b id="strict">{t("不得分", "Incorrect")}</b></p>
+                <p>±15 μs <b id="tolerant">{t("得分", "Correct")}</b></p>
+              </div>
+            </>
+          )}
+          {slug === "vision-encoder-evaluation" && (
+            <>
+              <strong>{t("一张图，三种问题", "Three questions about one scene")}</strong>
+              {tasks.map(([title, answer], i) => <details open={i === 0}><summary>{title}</summary><p>{answer}</p></details>)}
+              <small>{t("图解用的是手写示例，未展示模型实测输出。", "The examples are hand-written for this illustration.")}</small>
+            </>
+          )}
+          {slug === "scut-metauniverse" && (
+            <>
+              <strong>{t("传送门如何切换场景", "How a portal changes scenes")}</strong>
+              <p>{t("从虚拟校园的启动画面出发，试着触发一次传送。", "Start from the campus menu and try a portal transition.")}</p>
+              <details><summary>{t("进入传送区域", "Enter the portal")}</summary>
+                <p>{t("玩家角色进入碰撞区域，程序核对目标关卡并保存出生点标签。", "The player overlaps the trigger. The program checks the destination and saves the spawn tag.")}</p>
+                <details><summary>{t("加载目标关卡", "Load the destination")}</summary>
+                  <p>{t("OpenLevel 打开目标关卡，场景切换后可以根据标签定位角色。", "OpenLevel loads the destination. The stored tag identifies the intended spawn point.")}</p>
+                </details>
+              </details>
+              <small><a href="https://github.com/chenwudao/MetaUniverse-GZIC/blob/master/Source/scut/Game/Portal.cpp">{t("交互原理演示 · 查看 Portal.cpp", "Logic walkthrough · See Portal.cpp")}</a></small>
+            </>
+          )}
+        </div>
+      </div>
+    )}
+    {video === "g1" && <div class="related"><G1Visit locale={locale}/></div>}
+  </div>
+)}
+<script>
+  const demo = document.getElementById("demo");
+  if (demo) {
+    const buttons = demo.querySelectorAll<HTMLButtonElement>("[data-group]");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+        for (const series of demo.querySelectorAll<HTMLElement>("[data-series]")) {
+          series.hidden = series.dataset.series !== button.dataset.group;
+        }
+      });
+    }
+    const threshold = demo.querySelector<HTMLInputElement>("#threshold");
+    const results = demo.querySelector<HTMLElement>(".outcomes");
+    if (threshold && results) {
+      const label = (ok: boolean) => (ok ? results.dataset.yes : results.dataset.no) ?? "";
+      const update = () => {
+        const value = threshold.valueAsNumber;
+        demo.querySelector<HTMLOutputElement>("#pulse")!.value = value + " μs";
+        results.querySelector("#strict")!.textContent = label(value > 156);
+        results.querySelector("#tolerant")!.textContent = label(value > 156 || Math.abs(value-156) <= 15);
+      };
+      threshold.addEventListener("input", update);
+      update();
+    }
+  }
+</script>
+<style>
+  .demo { margin: .8rem 0 1.75rem; scroll-margin-top:8rem }
+  .demo figure { margin:0 }
+  video { display:block; width:100%; height:auto; background:#111; border-radius:9px }
+  figcaption, small { display:block; font-size:.88rem; line-height:1.55; margin-top:.75rem; color:var(--muted) }
+  .related { margin-top:1.25rem; padding:1.1rem 0; border-block:1px solid var(--line) }
+  .interactive { background:var(--paper-2); padding:1rem; display:grid; grid-template-columns:38% 1fr; gap:1.2rem; align-items:center; border:1px solid var(--line); border-radius:10px }
+  .art img { display:block; width:100%; max-height:260px; object-fit:contain; background:white; border-radius:7px }
+  .controls { min-width:0; font-size:1rem; line-height:1.55 }
+  .switches { display:flex; gap:.35rem; flex-wrap:wrap; margin:.75rem 0 }
+  button { background:transparent; color:var(--teal); border:1px solid var(--line-strong); border-radius:6px; font:inherit; font-size:.89rem; padding:.35rem .65rem; cursor:pointer }
+  button[aria-pressed="true"] { color:var(--paper-2); background:var(--teal) }
+  .rate { display:grid; align-items:center; grid-template-columns:7.6rem 1fr 2.4rem; gap:.4rem; font-size:.92rem }
+  meter { min-width:0; width:100%; accent-color:var(--teal) }
+  .rate b { text-align:right }
+  .controls p { margin:.6rem 0 }
+  .controls label, output { font-weight:bold }
+  input { display:block; width:100%; margin:1rem 0; accent-color:var(--teal) }
+  .outcomes p { display:flex; justify-content:space-between; gap:1rem; border-top:1px solid var(--line); padding-top:.35rem }
+  summary { cursor:pointer; font-weight:600; color:var(--teal); padding-block:.4rem }
+  details { border-top:1px solid var(--line); margin-top:.45rem }
+  @media(max-width:680px){ .interactive { grid-template-columns:1fr; gap:1rem } .art img{ max-height:210px } }
+</style>

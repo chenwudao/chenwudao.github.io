@@ -2,6 +2,7 @@
 title: "同一批预测，为什么会有 72.86% 和 81.31% 两个准确率？"
 description: "从 32 位受试者的 128 条手指记录出发，复核电触觉感知阈值论文中的两种评分，以及五折平均与汇总统计的差别。"
 pubDate: 2026-12-25T10:00:00+08:00
+updatedDate: 2027-01-02T00:36:00+08:00
 lang: zh
 repoUrl: https://github.com/chenwudao/Electrotactility
 repoLabel: Electrotactility

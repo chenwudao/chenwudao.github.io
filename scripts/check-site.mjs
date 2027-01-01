@@ -31,6 +31,13 @@ for (const lang of localized) {
       }
     }
     if (!lang) assert.ok(feed.includes("/blog/" + slug + "/"), "Missing RSS link for " + slug);
+    if (["croa-evaluation", "electrotactile-thresholds", "scut-metauniverse",
+         "tacbound", "runahead-g1", "vision-encoder-evaluation"].includes(slug)) {
+      assert.ok(post.includes('id="demo"'), "Missing demo on " + route);
+      for (const [, url] of post.matchAll(/(?:src|poster|href)="(\/media\/[^"]+)"/g)) {
+        assert.ok(existsSync(new URL(url.slice(1), dist)), "Missing media " + url);
+      }
+    }
     paths.add(route);
   }
   for (const [page, current] of [[home, lang + "index.html"], [list, lang + "blog/index.html"]]) {
@@ -61,7 +68,12 @@ for (const lang of localized) {
   for (const path of ["", "/blob/main/demos/README.md"]) {
     assert.ok(robot.includes('href="' + code + path + '"'), "Missing public resource " + path);
   }
-  assert.doesNotMatch(entry("is-attack"), /<a\b|https?:\/\//i);
+  const vision = entry("is-attack");
+  const explainer = "/" + lang + "blog/vision-encoder-evaluation/";
+  assert.deepEqual([...vision.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [explainer]);
+  assert.doesNotMatch(vision, /https?:\/\//i);
+  assert.ok(robot.includes('href="/' + lang + 'blog/tacbound/"'));
+  assert.ok(home.includes('id="runahead"') && home.includes("WholeDex"));
 }
 assert.equal((feed.match(/<item>/g) ?? []).length, slugs.length, "RSS should list each post once");
 console.log("Checked both homepages, blog indexes, " + paths.size + " article routes, public research links and RSS.");

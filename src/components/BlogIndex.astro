@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { slugOf } from "../lib/posts";
+import { previews } from "../data/media";
 import { ui, tx } from "../data/site";
 import { isoDay, localize, type Locale } from "../lib/locale";
 
@@ -23,7 +24,7 @@ const { locale, posts } = Astro.props;
     ) : (
       <ol class="note-list">
         {posts.map((post) => (
-          <li>
+          <li class:list={{ illustrated: !!previews[slugOf(post)] }}>
             <p class="date">
               <time datetime={post.data.pubDate.toISOString()}>{isoDay(post.data.pubDate)}</time>
               {post.data.repoLabel && <span class="note-topic">{post.data.repoLabel}</span>}
@@ -34,9 +35,22 @@ const { locale, posts } = Astro.props;
               </h2>
               <p class="note-excerpt">{post.data.description}</p>
             </div>
+            {previews[slugOf(post)] && (
+              <a class="note-image" href={localize("/blog/" + slugOf(post) + "/", locale)} aria-label={post.data.title}>
+                <img src={previews[slugOf(post)].src} alt="" loading="lazy" />
+              </a>
+            )}
           </li>
         ))}
       </ol>
     )
   }
 </div>
+
+<style>
+  .note-image { align-self:center; display:block; overflow:hidden; border-radius:7px; background:white }
+  .note-image img { display:block; width:100%; height:auto; aspect-ratio:1.75; object-fit:contain }
+  .note-image img[src$="campus.jpg"] { object-fit:cover }
+  @media(min-width:760px){ .note-list li.illustrated { grid-template-columns:8.5rem minmax(0,1fr) minmax(155px,24%) } }
+  @media(max-width:759px){ .note-image { margin-top:.65rem; max-width:360px } }
+</style>

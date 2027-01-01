@@ -47,8 +47,8 @@ export const ui = {
   newTab: { zh: "在新标签页打开", en: "Opens in a new tab" },
   blogTitle: { zh: "博客", en: "Blog" },
   blogLead: {
-    zh: "我把论文里的数字拆开，记录怎样从数据和代码复核结论。这里也收录我做过的工程项目。",
-    en: "Notes on checking results against data and code, alongside projects I’ve built.",
+    zh: "看机器人如何完成一次抓取或应对侧推，也可以动手调整评分规则，核对论文里的数字。",
+    en: "Watch a robot lift an egg or recover from a push, then explore the data and scoring rules behind the results.",
   },
   posted: { zh: "发布于", en: "Posted" },
   updated: { zh: "更新于", en: "Updated" },
