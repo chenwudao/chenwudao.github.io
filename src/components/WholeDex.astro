@@ -1,29 +1,37 @@
 ---
-import type { Locale } from "../lib/locale";
+import { localize, type Locale } from "../lib/locale";
 interface Props { locale: Locale }
-const t = (zh: string, en: string) => Astro.props.locale === "zh" ? zh : en;
+const {locale} = Astro.props;
+const t = (zh: string, en: string) => locale === "zh" ? zh : en;
 const projects = [
   {
-    id: "wholedex",
+    id: "wholedex", repo: "WholeDex",
     title: t("WholeDex · G1 全身灵巧操作", "WholeDex · Whole-body manipulation"),
     description: t("G1 抓起茄子，越过盒沿，再松开手指。视觉语言动作模型协调手指、手臂与躯干，让机器人在转腕和前伸时保持抓握。", "A Unitree G1 lifts an eggplant over the rim of a box. A vision-language-action policy coordinates the fingers, arm and torso to maintain the grasp as the wrist turns."),
   },
   {
-    id: "foredex",
+    id: "foredex", repo: "ForeDex",
     title: t("ForeDex · 肌电遥操作", "ForeDex · Hand teleoperation"),
     description: t("操作者佩戴前臂肌电臂环和腕部追踪器，通过手腕与手指动作控制机械臂和灵巧手，在指尖捏取和整手抓握间切换。", "An armband measures forearm muscle activity while a tracker follows the wrist. The operator switches between fingertip pinches and whole-hand grasps without wearing a glove."),
   },
 ];
 ---
 <div class="manipulation">
-  {projects.map(({ id, title, description }) => (
+  {projects.map(({ id, title, description, repo }) => (
     <article id={id}>
       <video controls playsinline preload="none" width="720" height="1280" poster={"/media/"+id+".jpg"} src={"/media/"+id+".mp4"} aria-label={title}></video>
       <div>
         <h3>{title}</h3>
         <p>{description}</p>
-        <a class="line-link" href={"/media/"+id+".mp4"}>{t("真机演示", "Real-robot demo")} ↗</a>
+        <div class="project-links">
+          <a href={localize("/blog/"+id+"/", locale)}>{t("项目详解", "Walkthrough")} →</a>
+          <a href={"https://github.com/chenwudao/"+repo}>GitHub ↗</a>
+        </div>
       </div>
+      <a class="architecture" href={"/media/"+id+"-framework.png"} target="_blank" rel="noopener noreferrer">
+        <img src={"/media/"+id+"-framework.png"} loading="lazy" alt={repo+t(" 系统框架图", " architecture")} />
+        <span>{t("放大框架图", "Full-size diagram")} ↗</span>
+      </a>
     </article>
   ))}
 </div>
@@ -41,6 +49,12 @@ const projects = [
   article{grid-template-columns:39% 1fr;scroll-margin-top:6rem}
   video,img{display:block;width:100%;height:auto;border-radius:9px;background:#142238}
   p{margin:.8rem 0;color:var(--muted);line-height:1.7}
+  .project-links {display:flex;gap:8px 16px;flex-wrap:wrap;font-size:.92rem;font-weight:600}
+  .architecture {grid-column:1/-1;border:1px solid var(--line);border-radius:9px;padding:10px;background:white}
+  .architecture img {aspect-ratio:1.95;object-fit:contain;background:white}
+  .architecture span {display:block;text-align:right;font-size:.85rem;font-weight:600;padding:6px 4px 0}
+  .architecture:hover {border-color:var(--blue)}
+  .manipulation {align-items:start}
   #flowrua{margin-top:30px;padding:28px 0;border-block:1px solid var(--line);gap:5%}
   @media(max-width:970px){.manipulation{grid-template-columns:1fr}article{grid-template-columns:min(36%,190px) 1fr}}
   @media(max-width:560px){article,#flowrua{grid-template-columns:1fr;gap:14px}video{max-width:225px;justify-self:center}}

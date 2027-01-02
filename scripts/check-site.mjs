@@ -38,6 +38,17 @@ for (const lang of localized) {
         assert.ok(existsSync(new URL(url.slice(1), dist)), "Missing media " + url);
       }
     }
+    if (slug === "wholedex" || slug === "foredex") {
+      const repo = slug === "wholedex" ? "WholeDex" : "ForeDex";
+      for (const html of [home, post]) {
+        assert.ok(html.includes("https://github.com/chenwudao/" + repo));
+        for (const suffix of [".mp4", ".jpg", "-framework.png"]) {
+          const src = "/media/" + slug + suffix;
+          assert.ok(html.includes(src) && existsSync(new URL(src.slice(1), dist)), src);
+        }
+      }
+      assert.ok(home.includes('href="/' + route + '"'));
+    }
     paths.add(route);
   }
   for (const [page, current] of [[home, lang + "index.html"], [list, lang + "blog/index.html"]]) {

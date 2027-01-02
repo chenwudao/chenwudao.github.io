@@ -17,7 +17,18 @@ const scores = [
 
 {preview && (
   <div class="demo" id="demo">
-    {video ? (
+    {slug === "wholedex" || slug === "foredex" ? (
+      <figure class="dex-demo">
+        <video width="720" height="1280" playsinline controls preload="none" poster={"/media/"+slug+".jpg"} src={"/media/"+slug+".mp4"} aria-label={slug + t(" 真机演示", " hardware demonstration")}></video>
+        <figcaption>
+          <strong>{slug === "wholedex" ? "Unitree G1" : "Linker Hand L20"}</strong>
+          <p>{slug === "wholedex"
+            ? t("观察夹爪越过盒沿的时刻。手腕改变方向时，茄子相对手掌的位置发生了什么变化？", "Watch the wrist turn as the hand clears the rim. How does the eggplant move relative to the palm?")
+            : t("先观察手腕的移动，再看手指如何闭合。两类动作分别由腕部追踪和前臂肌电信号驱动。", "Watch the wrist move, then follow the fingers as they close. Wrist tracking guides the reach and muscle signals drive the grasp.")}</p>
+          <a href={"/media/"+slug+".mp4"}>{t("打开真机录像", "Open recording")} ↗</a>
+        </figcaption>
+      </figure>
+    ) : video ? (
       <figure>
         <video controls playsinline preload="none" poster={preview.src} src={"/media/" + video + ".mp4"}
           width={video === "egg" ? 720 : 1280} height={video === "egg" ? 270 : 720}
@@ -115,6 +126,10 @@ const scores = [
 <style>
   .demo { margin: .8rem 0 1.75rem; scroll-margin-top:8rem }
   .demo figure { margin:0 }
+  .dex-demo { display:grid;grid-template-columns: minmax(0,45%) 1fr;align-items:center;gap:1.45rem }
+  .dex-demo figcaption {font-size:1rem;margin:0}
+  .dex-demo strong {color:var(--teal);font-size:1.2rem}
+  @media(max-width:540px){.dex-demo {grid-template-columns:1fr; gap:1rem}.dex-demo video{max-width:250px;justify-self:center}}
   video { display:block; width:100%; height:auto; background:#111; border-radius:9px }
   figcaption, small { display:block; font-size:.88rem; line-height:1.55; margin-top:.75rem; color:var(--muted) }
   .interactive { background:var(--paper-2); padding:1rem; display:grid; grid-template-columns:38% 1fr; gap:1.2rem; align-items:center; border:1px solid var(--line); border-radius:10px }

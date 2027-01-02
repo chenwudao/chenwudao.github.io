@@ -9,6 +9,14 @@ const optimize = async (src: ImageMetadata) =>
 type Preview = { src: string; alt: Localized };
 
 export const previews: Record<string, Preview> = {
+  wholedex: {
+    src: "/media/wholedex-framework.png",
+    alt: { zh: "WholeDex 的动作预测、全身控制与训练方案", en: "WholeDex policy, controllers and proposed training loop" },
+  },
+  foredex: {
+    src: "/media/foredex-framework.png",
+    alt: { zh: "ForeDex 从前臂肌电信号到灵巧手关节的映射", en: "ForeDex mapping from forearm sEMG to hand targets" },
+  },
   tacbound: {
     src: "/media/egg.jpg",
     alt: { zh: "机械臂放置生鸡蛋的双相机画面", en: "Two camera views of the robot placing a raw egg" },

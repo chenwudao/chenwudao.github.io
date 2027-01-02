@@ -754,3 +754,8 @@ html[lang="zh-CN"] .note-title { font-size:clamp(1.2rem,2.4vw,1.55rem) }
   .prose h2 { scroll-margin-block-start:8rem }
   .note-topic { display:inline; margin-left:.75rem }
 }
+
+.grasp-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
+.grasp-strip img { width:100%; border-radius:5px }
+@media(max-width:550px){ .grasp-strip { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+.post-head .date time { margin-inline-start:.4em }
