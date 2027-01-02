@@ -16,7 +16,6 @@ const projects = [
   },
 ];
 ---
-<p class="collaborator">{t("以下三个项目与 Ziheng Xu 共同完成。", "I worked with Ziheng Xu on the following three projects.")}</p>
 <div class="manipulation">
   {projects.map(({ id, title, description, repo }) => (
     <article id={id}>
@@ -45,7 +44,6 @@ const projects = [
   </div>
 </article>
 <style>
-  .collaborator { margin:0 0 20px; color:var(--blue); font-weight:600 }
   .manipulation,article{display:grid;align-items:center;gap:22px}
   .manipulation{grid-template-columns:1fr 1fr;gap:38px}
   article{grid-template-columns:39% 1fr;scroll-margin-top:6rem}

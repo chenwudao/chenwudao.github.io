@@ -55,7 +55,7 @@ const personJson = {
     <link rel="alternate" hreflang="zh-CN" href={zhHref.href} />
     <link rel="alternate" hreflang="en" href={enHref.href} />
     <link rel="alternate" hreflang="x-default" href={zhHref.href} />
-    <link rel="icon" href={profile.avatar} type="image/jpeg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/portrait-2b5860dc.png" />
     <link rel="alternate" type="application/rss+xml" title={`${profile.name} RSS`} href="/rss.xml" />
     <meta name="author" content={profile.name} />
     <meta name="theme-color" content="#ffffff" />
@@ -150,7 +150,7 @@ const personJson = {
       <section id="publications" class="section" aria-labelledby="pub-title">
         <h2 id="pub-title">{t("论文与研究经历", "Publications & research experience")}</h2>
         <article class="publication">
-          <figure class="paper-picture"><a href={localize("/blog/electrotactile-thresholds/", locale) + "#demo"}><Image id="touch-image" src={touch} width={720} alt={t("指尖接触电极的概念插画", "Concept illustration of a fingertip touching an electrode")} format="webp" quality={90} loading="lazy" /></a></figure>
+          <figure class="research-media"><a href={localize("/blog/electrotactile-thresholds/", locale) + "#demo"}><Image id="touch-image" src={touch} width={720} alt={t("指尖接触电极的概念插画", "Concept illustration of a fingertip touching an electrode")} format="webp" quality={90} loading="lazy" /></a></figure>
           <div>
             <p class="venue">Array &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; 32, 101462</p>
             <h3 class="paper-title" lang="en"><a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.array.2026.101462">Multimodal physiological correlates and prediction of transcutaneous electrotactile perception thresholds</a></h3>
@@ -163,21 +163,13 @@ const personJson = {
             </div>
           </div>
         </article>
-        <article class="publication second-paper">
-          <figure class="score-figure">
-            <a class="trial" href={localize("/blog/croa-evaluation/", locale) + "#demo"}><img src="/media/croa.png" loading="lazy" alt={t("CROA 与四种基线在六个模型上的对比", "CROA and four baselines across six models")} /></a>
-            <figcaption>{t("平均定向攻击成功率", "Mean targeted success rate")}</figcaption>
-            <div class="score-row"><span>{t("商业模型", "Commercial")}</span><strong>51.0%</strong></div>
-            <div class="track" aria-hidden="true"><span style="width:51%"></span></div>
-            <div class="score-row"><span>{t("开源模型", "Open source")}</span><strong>92.0%</strong></div>
-            <div class="track" aria-hidden="true"><span style="width:92%"></span></div>
-            <small>{t("每组 3 个模型 · 100 对图像", "3 models per group · 100 image pairs")}</small>
-          </figure>
+        <article class="publication">
+          <figure class="research-media"><a href={localize("/blog/croa-evaluation/", locale) + "#demo"}><img src="/media/croa.png" loading="lazy" alt={t("CROA 与四种基线在六个模型上的对比", "CROA and four baselines across six models")} /></a></figure>
           <div>
             <p class="venue">{t("共同第一作者 · 公开稿件", "Co-first Author · Public manuscript")}</p>
             <h3 class="paper-title" lang="en"><a href="https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf" target="_blank" rel="noopener noreferrer">CROA: Cross-Representation Optimal Alignment for Fine-Grained Targeted Transfer Attacks on MLLMs</a></h3>
             <p class="authors" lang="en"><strong>Junxi Chen</strong>†, Max He†, Jiahao Zhang, Xiaoli Zhao, Jinyi Pang, Zuyi Li, Yilin Wu <span>· † {t("同等贡献", "Equal contribution")}</span></p>
-            <p>{t("同一处图像扰动，能否让不同模型都描述出指定目标的细节？我们在六个多模态大模型上测试了 100 对源图与目标图，分别衡量整句语义与目标关键词的匹配程度，分析细粒度定向攻击如何跨模型迁移。", "Can the same image perturbation steer different models toward the details of a chosen target? We tested fine-grained targeted transfer across six multimodal language models on 100 source–target image pairs, scoring both caption meaning and target keywords.")}</p>
+            <p>{t("同一处图像扰动，能否让不同模型都描述出指定目标的细节？我们在六个多模态大模型上测试了 100 对源图与目标图，分别衡量整句语义与目标关键词的匹配程度，分析细粒度定向攻击如何跨模型迁移。商业模型和开源模型的平均定向攻击成功率分别为 51.0% 和 92.0%。", "Can the same image perturbation steer different models toward the details of a chosen target? We tested fine-grained targeted transfer across six multimodal language models on 100 source–target image pairs, scoring both caption meaning and target keywords. Mean targeted success was 51.0% for commercial models and 92.0% for open models.")}</p>
             <div class="links">
               <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROAttack/blob/main/paper_icassp/CROA_ICASSP2027.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg>{t("论文", "Paper")}</a>
               <a target="_blank" rel="noopener noreferrer" class="line-link" href="https://github.com/chenwudao/CROAttack"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("代码", "Code")}</a>
@@ -186,30 +178,25 @@ const personJson = {
           </div>
         </article>
         <div id="ongoing">
-          <article class="publication manuscript" id="tacbound">
-            <div class="paper-meta">
-              <a class="trial" href={localize("/blog/tacbound/", locale)}>
-                <img src="/media/egg.jpg" width="720" height="270" loading="lazy" alt={t("TacBound 抓取生鸡蛋", "TacBound picking up an egg")} />
-                <span>▶ {t("真机回放", "Robot replay")} · 0:46</span>
-              </a>
-              <p class="venue">{t("第一作者 · 研究论文", "First Author · Research Manuscript")}</p>
-            </div>
+          <article class="publication" id="tacbound">
+            <figure class="research-media">
+              <video id="egg-demo" controls playsinline preload="none" poster="/media/egg.jpg" src="/media/egg.mp4" aria-label={t("TacBound 真机抓放生鸡蛋", "TacBound picking up and placing a raw egg")}></video>
+            </figure>
             <div>
+              <p class="venue">{t("第一作者 · 研究论文", "First Author · Research Manuscript")}</p>
               <h3 class="paper-title" lang="en">TacBound: Uncertainty-Aware Visuotactile Supervision for Fragile Manipulation with Frozen VLAs</h3>
               <p>{t("夹起一颗生鸡蛋，握力太小会滑落，太大又会压破蛋壳。TacBound 在接触前用视觉估计所需握力和形变参考值，抓取后根据指尖触觉调整握力，保持原有 VLA 策略参数不变。我们在 Franka Research 3 上测试了这套方法，公开了代码和 50 段真机演示，包含成功和失败案例。", "How can a robot pick up a raw egg without dropping or cracking it? Before contact, TacBound uses vision to estimate the grip force needed and set a deformation reference. During transport, it adjusts the grip using fingertip feedback while keeping the VLA policy frozen. We tested it on a Franka Research 3 and released the code and 50 real-robot clips, including successes and failures.")}</p>
               <div class="links">
                 <a class="line-link" href={localize("/blog/tacbound/", locale)}>{t("项目页", "Project Page")}</a>
                 <a class="line-link" href="https://github.com/chenwudao/Tacbound" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg>{t("代码", "Code")}</a>
-                <a class="line-link" href="https://github.com/chenwudao/Tacbound/blob/main/demos/README.md" target="_blank" rel="noopener noreferrer">{t("真机演示", "Demo")} →</a>
+                <a class="line-link" href="https://github.com/chenwudao/Tacbound/blob/main/demos/README.md" target="_blank" rel="noopener noreferrer">{t("全部 50 段录像", "All 50 clips")} ↗</a>
               </div>
             </div>
           </article>
-          <article class="publication manuscript" id="is-attack">
-            <div class="paper-meta">
-              <a class="trial" href={localize("/blog/vision-encoder-evaluation/", locale)}><img src="/media/is-attack.png" alt={t("IS-Attack 方法框架图", "IS-Attack framework")} loading="lazy" />{t("方法框架与描述示例", "Framework and caption example")}</a>
-              <p class="venue">{t("第一作者 · 研究论文", "First Author · Research Manuscript")}</p>
-            </div>
+          <article class="publication" id="is-attack">
+            <figure class="research-media"><a href={localize("/blog/vision-encoder-evaluation/", locale)}><img src="/media/is-attack.png" alt={t("IS-Attack 方法框架图", "IS-Attack framework")} loading="lazy" /></a></figure>
             <div>
+              <p class="venue">{t("第一作者 · 研究论文", "First Author · Research Manuscript")}</p>
               <h3 class="paper-title" lang="en">IS-Attack: Residual Inversion for Gray-Box Attacks on LVLM Vision Encoders</h3>
               <p>{t("视觉特征受到干扰时，模型会漏掉图像细节，还是会描述并不存在的物体？我在三种开源多模态大模型上比较了六种视觉编码器配置，分别评估图像描述、视觉问答和物体幻觉。", "When visual features are perturbed, does a model miss details or describe objects that are absent? I compared six vision encoder configurations across three open multimodal models, evaluating image captioning, visual question answering and object hallucination separately.")}</p>
               <div class="links">

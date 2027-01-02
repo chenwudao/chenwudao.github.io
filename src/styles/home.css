@@ -86,9 +86,19 @@ html[lang=en] .body-copy {line-height:1.72;font-size:1.09rem;max-width:29.7em;te
 .heading{gap:14px}
 .topic .icon {width:38px;height:38px;color:var(--blue);stroke-width:1.75}
 .topic p{margin-top:12px;color:var(--muted);font-size:1rem;text-wrap:pretty;line-height:1.78}
-.publication {display:grid;grid-template-columns:26% 1fr;align-items:center;gap:4.5%}
-.paper-picture {max-width:305px;overflow:hidden}
-.paper-picture img{mix-blend-mode:multiply}
+
+.publication {display:grid;grid-template-columns:34% minmax(0,1fr);gap:4%;align-items:center}
+#publications .publication + .publication, #ongoing .publication:first-child {
+  border-top:1px solid var(--line);margin-top:32px;padding-top:32px
+}
+.research-media {width:100%;aspect-ratio:16/9;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:white}
+.research-media :is(a,img,video) {display:block;width:100%;height:100%;object-fit:contain}
+.research-media video {background:#101724}
+.paper-title + p:not(.authors) {margin-top:12px}
+@media(max-width:760px){
+  .publication {grid-template-columns:minmax(0,1fr);gap:18px}
+  .research-media {max-width:480px;justify-self:center}
+}
 .venue{font-size:.95rem;color:var(--blue);font-weight:600;letter-spacing:.005em}
 .paper-title,.paper-title a{font-family:var(--serif);font-size:clamp(1.35rem,2.1vw,1.69rem);font-weight:500;line-height:1.25;color:var(--navy);letter-spacing:-.019em!important}
 .paper-title{margin-top:6px;text-wrap:pretty}
@@ -165,8 +175,8 @@ footer .line-link{font-size:.92rem;font-weight:540}
   .heading{gap:9px}
   .heading .icon{width:32px;height:32px}
   .topic h3{font-size:1.07rem}
-  .publication{grid-template-columns:24% 1fr;align-items:start}
-  .paper-picture{margin-top:25px}
+
+
   .row{grid-template-columns:25% 1fr}
 }
 @media(max-width:760px){
@@ -185,13 +195,12 @@ footer .line-link{font-size:.92rem;font-weight:540}
   .campus .icon{height:19px;width:19px}
   .pill {font-size:.92rem;padding:.6em .94em}
   .section h2{margin-bottom:22px}
-  .topics,.publication,.duo,.row{grid-template-columns:1fr;gap:24px;margin:0}
+  .topics,.duo,.row{grid-template-columns:1fr;gap:24px;margin:0}
   .topic{padding:0}
   .topic:nth-child(even){border:0}
   .heading{gap:11px}
   .topic p{margin-top:5px;line-height:1.7}
-  .paper-picture{width:min(68%,220px);margin:0 auto}
-  .publication{gap:17px}
+
   .duo{gap:16px}
   .featured{gap:15px;padding:0 0 18px}
   .featured .text{padding-inline:18px;gap:6px}
@@ -238,33 +247,18 @@ footer .line-link{font-size:.92rem;font-weight:540}
 }
 
 .availability { margin-top:14px; max-width:32em; color:var(--blue); font-size:.96rem; line-height:1.62 }
-.second-paper { margin-top:36px; border-top:1px solid var(--line); padding-top:36px }
-.score-figure { padding:clamp(16px,1.8vw,24px); background:var(--light); border-radius:10px; font-size:.9rem; font-variant-numeric:tabular-nums }
-.score-figure figcaption { font-weight:600; color:var(--navy); line-height:1.4 }
-.score-figure small { display:block; line-height:1.5; margin-top:18px; color:var(--muted) }
-.score-row { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:13px 0 4px }
-.track { height:7px; background:#dbe6f8; border-radius:4px }
-.track span { display:block; height:100%; background:var(--blue); border-radius:inherit }
-.manuscript { align-items:start; border-top:1px solid var(--line); margin-top:32px; padding-top:32px }
-.manuscript .paper-title { margin:0 0 12px }
-.paper-meta h3 { font:500 1.65rem/1.25 var(--serif); margin-bottom:6px }
+
 .availability-note { color:var(--muted); font-size:.95rem; margin-top:12px }
 .fieldwork { margin-bottom:32px }
 .row-content .line-link { margin-top:7px; width:fit-content }
 .links { row-gap:10px }
-@media(max-width:960px) and (min-width:761px) {
-  .second-paper { grid-template-columns:29% 1fr }
-}
+
 @media(max-width:760px){
-  .second-paper { margin-top:26px; padding-top:24px }
-  .second-paper .score-figure { order:2; width:100%; padding:18px 22px }
-  .manuscript { margin-top:24px; padding-top:24px; gap:10px }
+
   .links { column-gap:16px }
   .fieldwork { margin-bottom:24px }
 }
 
-.trial { display:block; margin-bottom:10px; font-size:.88rem; font-weight:600 }
-.trial img { border-radius:7px; margin-bottom:7px }
 .g1 { padding-top:30px; display:grid; grid-template-columns:minmax(0,1.23fr) minmax(0,1fr); align-items:center; gap:5%; padding-bottom:32px; border-bottom:1px solid var(--line) }
 #runahead video { width:100%; min-width:0; height:auto; display:block; margin-top:14px; border-radius:9px; background:#132237 }
 .g1 h3 { margin-bottom:8px }
