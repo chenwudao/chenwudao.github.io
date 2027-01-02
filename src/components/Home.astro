@@ -150,7 +150,7 @@ const personJson = {
       <section id="publications" class="section" aria-labelledby="pub-title">
         <h2 id="pub-title">{t("论文与研究经历", "Publications & research experience")}</h2>
         <article class="publication">
-          <figure class="paper-picture"><Image id="touch-image" src={touch} width={720} alt={t("指尖接触电极的概念插画", "Concept illustration of a fingertip touching an electrode")} format="webp" quality={90} loading="lazy" /></figure>
+          <figure class="paper-picture"><a href={localize("/blog/electrotactile-thresholds/", locale) + "#demo"}><Image id="touch-image" src={touch} width={720} alt={t("指尖接触电极的概念插画", "Concept illustration of a fingertip touching an electrode")} format="webp" quality={90} loading="lazy" /></a></figure>
           <div>
             <p class="venue">Array &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; 32, 101462</p>
             <h3 class="paper-title" lang="en"><a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.array.2026.101462">Multimodal physiological correlates and prediction of transcutaneous electrotactile perception thresholds</a></h3>
@@ -165,6 +165,7 @@ const personJson = {
         </article>
         <article class="publication second-paper">
           <figure class="score-figure">
+            <a class="trial" href={localize("/blog/croa-evaluation/", locale) + "#demo"}><img src="/media/croa.png" loading="lazy" alt={t("CROA 与四种基线在六个模型上的对比", "CROA and four baselines across six models")} /></a>
             <figcaption>{t("平均定向攻击成功率", "Mean targeted success rate")}</figcaption>
             <div class="score-row"><span>{t("商业模型", "Commercial")}</span><strong>51.0%</strong></div>
             <div class="track" aria-hidden="true"><span style="width:51%"></span></div>
@@ -205,17 +206,19 @@ const personJson = {
           </article>
           <article class="publication manuscript" id="is-attack">
             <div class="paper-meta">
-              <a class="trial" href={localize("/blog/vision-encoder-evaluation/", locale)}><img src="/media/is-attack.png" alt={t("IS-Attack 方法框架图", "IS-Attack framework")} loading="lazy" />IS-Attack</a>
+              <a class="trial" href={localize("/blog/vision-encoder-evaluation/", locale)}><img src="/media/is-attack.png" alt={t("IS-Attack 方法框架图", "IS-Attack framework")} loading="lazy" />{t("方法框架与描述示例", "Framework and caption example")}</a>
               <p class="venue">{t("第一作者 · 研究论文", "First Author · Research Manuscript")}</p>
             </div>
             <div>
               <h3 class="paper-title" lang="en">IS-Attack: Residual Inversion for Gray-Box Attacks on LVLM Vision Encoders</h3>
               <p>{t("视觉特征受到干扰时，模型会漏掉图像细节，还是会描述并不存在的物体？我在三种开源多模态大模型上比较了六种视觉编码器配置，分别评估图像描述、视觉问答和物体幻觉。", "When visual features are perturbed, does a model miss details or describe objects that are absent? I compared six vision encoder configurations across three open multimodal models, evaluating image captioning, visual question answering and object hallucination separately.")}</p>
               <div class="links">
-                <a class="line-link" href="https://github.com/chenwudao/IS-Attack">{t("核心代码", "Core code")}</a>
+                <a class="line-link" href="https://github.com/chenwudao/IS-Attack">{t("公开代码", "Code")}</a>
+                <a class="line-link" href="https://github.com/chenwudao/IS-Attack#quick-start">{t("CPU 示例", "CPU demos")}</a>
+                <a class="line-link" href="https://github.com/chenwudao/IS-Attack/blob/main/docs/protocol.md">{t("评测协议与消融", "Protocol and ablations")}</a>
                 <a class="line-link" href={localize("/blog/vision-encoder-evaluation/", locale)}>{t("方法框架与示例 →", "Method and example →")}</a>
               </div>
-              <p class="availability-note">{t("已公开特征层实现与 CPU 测试，论文暂未公开。", "The feature-level implementation and CPU checks are public. The manuscript remains private.")}</p>
+              <p class="availability-note">{t("已公开特征目标、两阶段优化器及合成数据示例。论文暂未公开。", "The feature objective, two-stage optimizer and synthetic examples are public. The manuscript remains private.")}</p>
             </div>
           </article>
         </div>

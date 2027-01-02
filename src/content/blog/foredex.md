@@ -1,5 +1,5 @@
 ---
-title: "ForeDex 如何从前臂肌电读出手指动作？ (合作)"
+title: "ForeDex 如何从前臂肌电读出手指动作？"
 description: "从八通道肌电信号到 Linker Hand L20，看看新操作者怎样完成捏取与整手抓握。"
 pubDate: 2027-01-02T11:33:00+08:00
 lang: zh

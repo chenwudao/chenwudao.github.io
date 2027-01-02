@@ -18,7 +18,7 @@ for (const lang of localized) {
   const list = read(lang + "blog/index.html");
   const credit = lang ? "(Collaboration)" : "(合作)";
   for (const name of ["WholeDex", "ForeDex", "FlowRUA"]) {
-    assert.ok(home.includes(name + " " + credit), "Missing collaboration label on " + name);
+    assert.ok(home.includes(name) && !home.includes(credit) && !list.includes(credit));
   }
   for (const slug of slugs) {
     const route = lang + "blog/" + slug + "/";
@@ -43,7 +43,7 @@ for (const lang of localized) {
       }
     }
     if (slug === "wholedex" || slug === "foredex") {
-      assert.ok(post.includes(credit) && post.includes("Ziheng Xu"), "Missing credit on " + route);
+      assert.ok(!post.includes(credit) && post.includes("Ziheng Xu"), "Missing credit on " + route);
       const repo = slug === "wholedex" ? "WholeDex" : "ForeDex";
       for (const html of [home, post]) {
         assert.ok(html.includes("https://github.com/chenwudao/" + repo));
@@ -87,13 +87,13 @@ for (const lang of localized) {
   const vision = entry("is-attack");
   const core = "https://github.com/chenwudao/IS-Attack";
   const explainer = "/" + lang + "blog/vision-encoder-evaluation/";
-  assert.deepEqual([...vision.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [explainer, core, explainer]);
+  assert.deepEqual([...vision.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [explainer, core, core + "#quick-start", core + "/blob/main/docs/protocol.md", explainer]);
   assert.ok(!vision.includes("github.com/chenwudao/ISAttack"));
   assert.ok(robot.includes('href="/' + lang + 'blog/tacbound/"'));
   const g1Note = read(lang + "blog/runahead-g1/index.html");
   assert.ok(g1Note.includes("/media/g1.mp4") && !g1Note.includes("WholeDex"));
   assert.ok(g1Note.includes(lang ? "Course project" : "课程项目"));
-  for (const name of ["wholedex.mp4", "foredex.mp4", "flowrua.gif", "is-attack.png"]) {
+  for (const name of ["egg.jpg", "croa.png", "wholedex.mp4", "foredex.mp4", "flowrua.gif", "is-attack.png"]) {
     assert.ok(home.includes("/media/" + name) && existsSync(new URL("media/" + name, dist)));
   }
   assert.ok(read(explainer.slice(1) + "index.html").includes("/media/is-attack.png"));

@@ -18,6 +18,15 @@ repoUrl: https://github.com/chenwudao/IS-Attack
 
 我在三种开源多模态大模型上比较了六种编码器配置，分别考察图像描述、视觉问答和物体幻觉。这样可以区分遗漏图像细节、答错具体问题和描述不存在的物体。
 
-## 代码范围
+## 公开代码与演示
 
-[公开仓库](https://github.com/chenwudao/IS-Attack)包含特征层核心实现、配置和合成输入的 CPU 测试。完整图像优化器、模型适配器和端到端评测流程不在此次发布范围内。
+[IS-Attack 公开仓库](https://github.com/chenwudao/IS-Attack)包含特征目标和两阶段图像优化器。论文暂未公开。
+
+| 入口 | 可以查看的内容 |
+| --- | --- |
+| [框架原图](https://github.com/chenwudao/IS-Attack/blob/main/figures/framework.png) | 左侧是方法流程，右侧的图像描述示例来自另一次运行。 |
+| [CPU 示例](https://github.com/chenwudao/IS-Attack#quick-start) | 两个示例使用合成输入，无需模型权重或外部数据集。 |
+| [评测协议与消融](https://github.com/chenwudao/IS-Attack/blob/main/docs/protocol.md) | 各项对照实验的设置与区别。 |
+| [实现验证](https://github.com/chenwudao/IS-Attack#verification) | 在合成数据上检查计算结果。 |
+
+CPU 示例用于核对计算过程，无法复现图中的列车描述，也不能据此推断三个模型在完整评测上的表现。

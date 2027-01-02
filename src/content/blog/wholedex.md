@@ -1,5 +1,5 @@
 ---
-title: "WholeDex 如何让 G1 越过盒沿再松手？ (合作)"
+title: "WholeDex 如何让 G1 越过盒沿再松手？"
 description: "沿着一次完整的茄子抓放，观察指尖接触、转腕和躯干姿态怎样配合。"
 pubDate: 2027-01-02T11:34:00+08:00
 lang: zh

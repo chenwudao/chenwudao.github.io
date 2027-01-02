@@ -1,5 +1,5 @@
 ---
-title: "How ForeDex reads finger motion from the forearm (Collaboration)"
+title: "How ForeDex reads finger motion from the forearm"
 description: "Trace eight channels of muscle activity to the Linker Hand L20 and compare precision pinches with power grasps across operators."
 pubDate: 2027-01-02T11:33:00+08:00
 lang: en

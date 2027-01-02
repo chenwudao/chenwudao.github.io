@@ -1,5 +1,5 @@
 ---
-title: "WholeDex and the moment a G1 should let go (Collaboration)"
+title: "WholeDex and the moment a G1 should let go"
 description: "Follow a single eggplant transfer through the reach, wrist turn and release, then trace the two control streams behind it."
 pubDate: 2027-01-02T11:34:00+08:00
 lang: en

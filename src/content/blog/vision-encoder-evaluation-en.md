@@ -18,6 +18,15 @@ On the left, a frozen vision encoder supplies patch features and a global image 
 
 I compared six encoder configurations across three open multimodal models. Evaluating captioning, visual question answering and object hallucination separately helps distinguish missed details, incorrect answers and invented objects.
 
-## Code coverage
+## Explore the public release
 
-The [public repository](https://github.com/chenwudao/IS-Attack) contains the feature-level implementation, configuration and CPU checks on synthetic inputs. The full image optimizer, model adapters and end-to-end evaluation pipeline are outside this release.
+The [IS-Attack repository](https://github.com/chenwudao/IS-Attack) includes the feature objective and two-stage image optimizer. The manuscript remains private.
+
+| Resource | What to look for |
+| --- | --- |
+| [Framework](https://github.com/chenwudao/IS-Attack/blob/main/figures/framework.png) | The left panel shows the method. The caption on the right comes from a separate run. |
+| [CPU examples](https://github.com/chenwudao/IS-Attack#quick-start) | Two small demonstrations use synthetic inputs and require no model weights or external datasets. |
+| [Protocol and ablations](https://github.com/chenwudao/IS-Attack/blob/main/docs/protocol.md) | Definitions of the settings compared in the study. |
+| [Verification](https://github.com/chenwudao/IS-Attack#verification) | Checks for the implementation on synthetic data. |
+
+The CPU examples check the computation. They do not reproduce the caption in the figure or the full evaluation across three models.
