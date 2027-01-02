@@ -216,7 +216,7 @@ const personJson = {
         <article class="g1" id="runahead">
           <div>
             <h3>RunAhead G1 · {t("课程项目 · MuJoCo 仿真", "Course project · MuJoCo simulation")}</h3>
-            <p>{t("在同一批 500 条 MuJoCo 赛道上比较两版控制器。V15 比 V5 多完赛 22 条，二者共同完赛时 V15 稍慢。", "I compared two controllers on 500 paired MuJoCo courses. V15 finished 22 more courses than V5 and ran slightly slower on the courses both finished.")}</p>
+            <p>{t("负重奔跑的宇树 G1 突然被推向一侧，接下来几步该踩在哪里，才能稳住身体、留在跑道内？我把短时动力学预测和模型预测控制（MPC）结合起来，让机器人提前推演多种落脚方案，再用强化学习调整每一步的关节动作。在 500 条配对仿真赛道上，新控制器完成了 249 条，基线完成了 227 条。", "When a sideways push knocks a loaded Unitree G1 off balance mid-run, where should it plant its next few steps to stay upright and on course? I combined short-horizon dynamics prediction with model predictive control (MPC) to compare footstep sequences, then used a learned residual policy to fine-tune joint movements. The controller finished 249 of 500 simulated courses, compared with 227 for the baseline.")}</p>
             <div class="links">
               <a class="line-link" href="https://github.com/chenwudao/RunAhead-G1">{t("代码", "Code")}</a>
               <a class="line-link" href={localize("/blog/runahead-g1/", locale)}>{t("仿真记录 →", "Simulation notes →")}</a>
