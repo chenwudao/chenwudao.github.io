@@ -8,6 +8,8 @@ repoUrl: https://github.com/chenwudao/Electrotactility
 repoLabel: Electrotactility
 ---
 
+**Co-first authors of the Array paper** · Hongbo Yao and Chuhang Lin
+
 A fingertip has a measured perception threshold of 155 μs. The model assigns it to the high-threshold group. Does that prediction earn a point?
 
 In our [Array paper](https://doi.org/10.1016/j.array.2026.101462), the random forest scored **72.86% under strict classification and 81.31% with a ±15 μs margin** on held-out participants. The predictions were identical. The answer to the question above changed.

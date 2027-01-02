@@ -7,12 +7,12 @@ const projects = [
   {
     id: "wholedex", repo: "WholeDex",
     title: t("WholeDex · G1 全身灵巧操作", "WholeDex · Whole-body manipulation"),
-    description: t("G1 抓起茄子，越过盒沿，再松开手指。视觉语言动作模型协调手指、手臂与躯干，让机器人在转腕和前伸时保持抓握。", "A Unitree G1 lifts an eggplant over the rim of a box. A vision-language-action policy coordinates the fingers, arm and torso to maintain the grasp as the wrist turns."),
+    description: t("G1 转腕前伸时，过早松手会让物体撞上盒沿。我们让视觉语言动作策略一次预测 30 步动作，由全身和手指控制器同步执行。真机演示中，G1 抓起茄子，转腕越过盒沿后才松手。", "Releasing too early can catch the object on the rim of a box. We synchronized G1’s whole-body and finger controllers around a 30-step action sequence predicted by a vision-language-action policy. In the hardware demo, G1 held an eggplant through the wrist turn and released it after clearing the rim."),
   },
   {
     id: "foredex", repo: "ForeDex",
     title: t("ForeDex · 肌电遥操作", "ForeDex · Hand teleoperation"),
-    description: t("操作者佩戴前臂肌电臂环和腕部追踪器，通过手腕与手指动作控制机械臂和灵巧手，在指尖捏取和整手抓握间切换。", "An armband measures forearm muscle activity while a tracker follows the wrist. The operator switches between fingertip pinches and whole-hand grasps without wearing a glove."),
+    description: t("换人操作灵巧手，能否省去手套和个人标定？我们用腕部追踪控制机械臂，从八通道前臂肌电重建手势。在 11 项任务中，8 名新操作者的指尖捏取和整手抓握成功率分别为 67.5% 和 65.2%。", "Can a new operator control a dexterous hand without a glove or personal calibration? We paired wrist tracking for the arm with hand poses decoded from eight channels of forearm muscle activity. Across 11 tasks, eight new operators achieved 67.5% success on precision pinches and 65.2% on power grasps."),
   },
 ];
 ---
@@ -39,7 +39,7 @@ const projects = [
   <img src="/media/flowrua.gif" loading="lazy" alt={t("PiPER 根据语音纠正先放绿色积木，再放蓝色积木", "PiPER changes the order of two blocks after a spoken correction")} />
   <div>
     <h3>FlowRUA · {t("语音交互机械臂", "Voice-guided manipulation")}</h3>
-    <p>{t("“等一下，先放绿色，再放蓝色。”当操作者改变主意时，PiPER 暂停当前动作，听取新指令，再调整积木的摆放顺序。", "“Wait, green first, then blue.” When the operator interrupts, PiPER pauses the current action and changes the order in which it places the blocks.")}</p>
+    <p>{t("机械臂已经拿起蓝色积木，操作者却改口说“先放绿色”。我们让 PiPER 在运动中持续监听，听到人声就暂停，等指令说完再更新计划。演示中，它放回蓝块，按新顺序完成了摆放。", "What if the operator says “green first” after the arm has picked up the blue block? We kept PiPER listening during motion so it pauses when speech starts and replans after the instruction ends. In the demo, it puts the blue block back and finishes in the new order.")}</p>
     <a class="line-link" href="https://github.com/chenwudao/FlowRUA">{t("代码与演示", "Code and demos")} ↗</a>
   </div>
 </article>

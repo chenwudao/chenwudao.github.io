@@ -8,6 +8,8 @@ repoUrl: https://github.com/chenwudao/Electrotactility
 repoLabel: Electrotactility
 ---
 
+**《Array》论文共同第一作者** · Hongbo Yao、Chuhang Lin
+
 如果一根手指的实测感知阈值是 155 μs，模型却把它分到高阈值组，这次预测算对吗？
 
 我在参与电触觉感知阈值预测时，碰到的一个问题就是怎样评价这种临界样本。在我们的 [Array 论文](https://doi.org/10.1016/j.array.2026.101462)中，跨受试者的随机森林结果有两个常被放在一起的数字。**72.86% 是严格分类准确率，81.31% 是给临界样本留出 ±15 μs 容差后的得分。** 两者来自同一批预测。
