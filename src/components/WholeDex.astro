@@ -1,0 +1,39 @@
+---
+import type { Locale } from "../lib/locale";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = (zh: string, en: string) => locale === "zh" ? zh : en;
+const source = "https://zihengxu-xukespear.github.io";
+const project = source + "/research/psi0/#demo";
+---
+
+<section id="wholedex" aria-labelledby="wholedex-title">
+  <div class="caption">
+    <h3 id="wholedex-title">WholeDex · {t("G1 真机操作", "Physical G1")}</h3>
+    <p class="credit">{t("与 Ziheng Xu 合作", "In collaboration with Ziheng Xu")}</p>
+    <p>{t(
+      "抓起茄子后，G1 要越过盒沿再松手。我们研究如何让视觉语言动作模型协调手指、手臂与躯干，在转腕和前伸时保持抓握。",
+      "To move an eggplant into a box, the G1 must keep its grip as it reaches over the rim. We study how a vision-language-action policy coordinates the fingers, arm and torso during the reach."
+    )}</p>
+    <a href={project} target="_blank" rel="noopener noreferrer">{t("项目与视频来源", "Project and video source")} · Ziheng Xu ↗</a>
+  </div>
+  <video controls playsinline preload="none" width="720" height="1280"
+    poster={source + "/assets/psi0/transfer.jpg?v=21s"}
+    src={source + "/assets/psi0/g1-pick-place.mp4?v=21s"}
+    aria-label={t("WholeDex 真机录像，宇树 G1 用右手将茄子放入盒中", "WholeDex real-robot demo of a Unitree G1 placing an eggplant in a box")}>
+    <a href={project}>{t("打开原始录像", "Watch the original recording")}</a>
+  </video>
+</section>
+<style>
+  #wholedex { display:grid; grid-template-columns:minmax(0,1fr) minmax(160px,40%); gap:1.2rem; align-items:center; min-width:0 }
+  .caption { font:inherit; color:var(--muted); letter-spacing:normal; line-height:1.65; font-size:.96rem }
+  .caption h3 { margin:0; font:600 1.14rem/1.4 var(--body,var(--sans)); letter-spacing:normal; color:var(--navy,var(--ink)) }
+  .caption p { margin:.7rem 0 }
+  .caption .credit { color:var(--blue,var(--teal)); margin-top:.35rem; font-size:.93rem; font-weight:600 }
+  .caption a { font-weight:600; font-size:.89rem }
+  video { display:block; width:100%; max-width:16rem; height:auto; justify-self:center; border-radius:9px; background:#132237 }
+  @media(max-width:560px) {
+    #wholedex { grid-template-columns:1fr; gap:1rem }
+    video { max-width: min(100%, 15rem) }
+  }
+</style>

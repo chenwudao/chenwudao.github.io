@@ -73,7 +73,12 @@ for (const lang of localized) {
   assert.deepEqual([...vision.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [explainer]);
   assert.doesNotMatch(vision, /https?:\/\//i);
   assert.ok(robot.includes('href="/' + lang + 'blog/tacbound/"'));
-  assert.ok(home.includes('id="runahead"') && home.includes("WholeDex"));
+  const g1Note = read(lang + "blog/runahead-g1/index.html");
+  for (const page of [home, g1Note]) {
+    assert.ok(page.includes("/media/g1.mp4"));
+    assert.ok(page.includes("id=\"wholedex\"") && page.includes("g1-pick-place.mp4"));
+    assert.ok(page.includes(lang ? "In collaboration with Ziheng Xu" : "与 Ziheng Xu 合作"));
+  }
 }
 assert.equal((feed.match(/<item>/g) ?? []).length, slugs.length, "RSS should list each post once");
 console.log("Checked both homepages, blog indexes, " + paths.size + " article routes, public research links and RSS.");

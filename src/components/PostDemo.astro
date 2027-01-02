@@ -2,7 +2,7 @@
 import { previews } from "../data/media";
 import { tx } from "../data/site";
 import type { Locale } from "../lib/locale";
-import G1Visit from "./G1Visit.astro";
+import WholeDex from "./WholeDex.astro";
 
 interface Props { slug: string; locale: Locale }
 const { slug, locale } = Astro.props;
@@ -90,7 +90,7 @@ const tasks = [
         </div>
       </div>
     )}
-    {video === "g1" && <div class="related"><G1Visit locale={locale}/></div>}
+    {video === "g1" && <div class="related"><WholeDex locale={locale} /></div>}
   </div>
 )}
 <script>

@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import G1Visit from "./G1Visit.astro";
+import WholeDex from "./WholeDex.astro";
 import arm from "../assets/robot.png";
 import touch from "../assets/fingertip.png";
 import { profile, tx, ui } from "../data/site";
@@ -221,8 +221,8 @@ const personJson = {
       </section>
       <section id="projects" class="section" aria-labelledby="projects-title">
         <h2 id="projects-title">{t("项目选摘", "Selected projects")}</h2>
-        <article id="runahead" class="g1">
-          <div>
+        <div class="g1">
+          <article id="runahead">
             <h3>RunAhead G1 · {t("奔跑恢复仿真", "Running recovery in simulation")}</h3>
             <p>{t("在同一批 500 条 MuJoCo 赛道上比较两版控制器。V15 比 V5 多完赛 22 条，二者共同完赛时 V15 稍慢。", "I compared two controllers on 500 paired MuJoCo courses. V15 finished 22 more courses than V5 and ran slightly slower on the courses both finished.")}</p>
             <video controls playsinline preload="none" width="1280" height="720" poster="/media/g1.png" src="/media/g1.mp4" aria-label={t("G1 仿真侧推恢复回放", "G1 simulation replay after a sideways push")}></video>
@@ -231,9 +231,9 @@ const personJson = {
               <a class="line-link" href={localize("/blog/runahead-g1/", locale)}>{t("仿真记录 →", "Simulation notes →")}</a>
               <a class="line-link" href="/media/joints.html">{t("关节回放 →", "Joint replay (中文) →")}</a>
             </div>
-          </div>
-          <G1Visit locale={locale} />
-        </article>
+          </article>
+          <WholeDex locale={locale} />
+        </div>
         <div class="rows fieldwork">
           <article class="row">
             <div class="when">{t("2025 年 10 月至今", "Oct 2025 – present")}</div>
