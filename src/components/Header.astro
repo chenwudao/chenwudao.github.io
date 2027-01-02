@@ -21,7 +21,7 @@ function current(href: string): "page" | undefined {
 
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href={home}>{profile.name}</a>
+    <a class="brand" href={home}><img src={profile.avatar} alt="" width="32" height="32" />{profile.name}</a>
     <nav class="site-nav" aria-label={tx(locale, ui.nav)}>
       <ul>
         {

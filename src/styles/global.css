@@ -143,6 +143,9 @@ a:hover {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   margin-right: auto;
   color: var(--ink);
   text-decoration: none;
@@ -151,6 +154,8 @@ a:hover {
   font-weight: 500;
   letter-spacing: -0.02em;
 }
+
+.brand img { border-radius: 50% }
 
 .brand:hover {
   color: var(--ink);
