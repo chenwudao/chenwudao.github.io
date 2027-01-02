@@ -1,6 +1,5 @@
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
-import arm from "../assets/robot.png";
 import fingertip from "../assets/fingertip.png";
 import type { Localized } from "./site";
 
@@ -19,8 +18,8 @@ export const previews: Record<string, Preview> = {
     alt: { zh: "MuJoCo 仿真中的 G1 侧推恢复和左膝曲线", en: "Simulated G1 recovery and left-knee traces in MuJoCo" },
   },
   "vision-encoder-evaluation": {
-    src: await optimize(arm),
-    alt: { zh: "机械臂伸向一颗橘子的示意图", en: "Illustration of a robot gripper reaching for a tangerine" },
+    src: "/media/is-attack.png",
+    alt: { zh: "IS-Attack 方法框架及下游图像描述示例", en: "IS-Attack framework and downstream captioning example" },
   },
   "croa-evaluation": {
     src: "/media/croa.png",

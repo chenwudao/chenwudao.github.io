@@ -1,17 +1,23 @@
 ---
-title: "What kinds of visual errors can one picture reveal?"
-description: "Use a gripper illustration to distinguish captioning, visual question answering and object hallucination."
+title: "How IS-Attack tests vision encoder robustness"
+description: "Follow a train image through the framework to see how changes in visual features affect a caption."
 pubDate: 2027-01-02T00:36:00+08:00
+updatedDate: 2027-01-02T11:16:00+08:00
 lang: en
 repoLabel: IS-Attack
+repoUrl: https://github.com/chenwudao/IS-Attack
 ---
 
-## Three judgments in one sentence
+## From a train to a boat
 
-Suppose the caption reads, “A gripper reaches for a tangerine on a plate.” It gets the fruit and its count right, yet adds a plate. A question about the number of fruits alone would miss that error.
+In the example on the right, the model first describes a train pulling into a station. After a subtle change to the image, it describes a boat parked on the street. The example illustrates one type of error. Estimating how often it occurs requires a broader evaluation.
 
-## Why separate the tasks?
+## Reading the diagram
 
-In my IS-Attack study of vision encoder robustness, I compared six encoder configurations across three open multimodal models. Perturbing visual features can affect a caption, an answer about one detail and a claim about an absent object differently. Scoring the tasks separately helps distinguish omissions from invented details.
+On the left, a frozen vision encoder supplies patch features and a global image representation. The two branches construct reference directions. Residual inversion supplies the targets for a joint objective. The right side shows how a downstream model turns visual features into text.
 
-The illustration comes from this site’s homepage and explains the evaluation questions. The manuscript and code are not public.
+I compared six encoder configurations across three open multimodal models. Evaluating captioning, visual question answering and object hallucination separately helps distinguish missed details, incorrect answers and invented objects.
+
+## Code coverage
+
+The [public repository](https://github.com/chenwudao/IS-Attack) contains the feature-level implementation, configuration and CPU checks on synthetic inputs. The full image optimizer, model adapters and end-to-end evaluation pipeline are outside this release.

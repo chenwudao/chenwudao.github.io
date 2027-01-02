@@ -1,11 +1,11 @@
 ---
-title: "Can a running G1 recover from a sideways push?"
+title: "RunAhead G1 · A MuJoCo course project"
 description: "Replay a simulated disturbance and compare finishes, falls and boundary crossings across 500 paired MuJoCo courses."
 pubDate: 2027-01-02T00:37:00+08:00
 updatedDate: 2027-01-02T11:02:00+08:00
 lang: en
 repoUrl: https://github.com/chenwudao/RunAhead-G1
-repoLabel: RunAhead G1
+repoLabel: Course project · RunAhead G1
 ---
 
 ## Reading the replay

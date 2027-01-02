@@ -69,16 +69,18 @@ for (const lang of localized) {
     assert.ok(robot.includes('href="' + code + path + '"'), "Missing public resource " + path);
   }
   const vision = entry("is-attack");
+  const core = "https://github.com/chenwudao/IS-Attack";
   const explainer = "/" + lang + "blog/vision-encoder-evaluation/";
-  assert.deepEqual([...vision.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [explainer]);
-  assert.doesNotMatch(vision, /https?:\/\//i);
+  assert.deepEqual([...vision.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [explainer, core, explainer]);
+  assert.ok(!vision.includes("github.com/chenwudao/ISAttack"));
   assert.ok(robot.includes('href="/' + lang + 'blog/tacbound/"'));
   const g1Note = read(lang + "blog/runahead-g1/index.html");
-  for (const page of [home, g1Note]) {
-    assert.ok(page.includes("/media/g1.mp4"));
-    assert.ok(page.includes("id=\"wholedex\"") && page.includes("g1-pick-place.mp4"));
-    assert.ok(page.includes(lang ? "In collaboration with Ziheng Xu" : "与 Ziheng Xu 合作"));
+  assert.ok(g1Note.includes("/media/g1.mp4") && !g1Note.includes("WholeDex"));
+  assert.ok(g1Note.includes(lang ? "Course project" : "课程项目"));
+  for (const name of ["wholedex.mp4", "foredex.mp4", "flowrua.gif", "is-attack.png"]) {
+    assert.ok(home.includes("/media/" + name) && existsSync(new URL("media/" + name, dist)));
   }
+  assert.ok(read(explainer.slice(1) + "index.html").includes("/media/is-attack.png"));
 }
 assert.equal((feed.match(/<item>/g) ?? []).length, slugs.length, "RSS should list each post once");
 console.log("Checked both homepages, blog indexes, " + paths.size + " article routes, public research links and RSS.");

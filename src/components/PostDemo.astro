@@ -2,7 +2,6 @@
 import { previews } from "../data/media";
 import { tx } from "../data/site";
 import type { Locale } from "../lib/locale";
-import WholeDex from "./WholeDex.astro";
 
 interface Props { slug: string; locale: Locale }
 const { slug, locale } = Astro.props;
@@ -13,11 +12,7 @@ const scores = [
   { label: t("商业模型", "Commercial"), models: ["GPT-5", "Gemini-3.5-FL", "Claude-4.5-H"], rates: [90, 56, 7] },
   { label: t("开源模型", "Open source"), models: ["LLaVA", "Qwen2.5", "InternVL3"], rates: [95, 85, 96] },
 ];
-const tasks = [
-  [t("图像描述", "Captioning"), t("机械臂正在靠近一颗橘子。描述需要同时交代物体和动作。", "A gripper is reaching toward a tangerine. The caption needs both the object and the action.")],
-  [t("视觉问答", "Visual question answering"), t("夹爪下方有几颗水果？图中可见一颗。", "How many pieces of fruit are below the gripper? One is visible.")],
-  [t("物体幻觉", "Object hallucination"), t("橘子下面有盘子吗？图中没有盘子。即便水果名称正确，凭空出现的盘子也是一个独立错误。", "Is there a plate under the fruit? No plate is visible. A caption can identify the fruit correctly and still invent a plate.")],
-];
+
 ---
 
 {preview && (
@@ -32,6 +27,11 @@ const tasks = [
         <figcaption>{video === "egg"
           ? t("TacBound 真机录像 · 左侧为基座相机，右侧为腕部相机。以两倍速回放一次完整的抓取和放置。", "TacBound on a physical robot · Base camera on the left, wrist camera on the right. One pick-and-place trial at 2× speed.")
           : t("RunAhead · MuJoCo 仿真半速回放。右上角是 ROS 2 记录的左膝目标角与反馈角。", "RunAhead · MuJoCo simulation at half speed. The inset shows the target and measured left-knee angles recorded through ROS 2.")}</figcaption>
+      </figure>
+    ) : slug === "vision-encoder-evaluation" ? (
+      <figure>
+        <a href={preview.src} target="_blank" rel="noopener noreferrer"><img src={preview.src} alt={tx(locale, preview.alt)} /></a>
+        <figcaption>{t("IS-Attack 框架图 · 点击查看大图。右侧图像描述示例来自另一次运行。", "IS-Attack framework · Open the full figure. The captioning example on the right comes from a separate run.")}</figcaption>
       </figure>
     ) : (
       <div class="interactive">
@@ -67,13 +67,6 @@ const tasks = [
               </div>
             </>
           )}
-          {slug === "vision-encoder-evaluation" && (
-            <>
-              <strong>{t("一张图，三种问题", "Three questions about one scene")}</strong>
-              {tasks.map(([title, answer], i) => <details open={i === 0}><summary>{title}</summary><p>{answer}</p></details>)}
-              <small>{t("图解用的是手写示例，未展示模型实测输出。", "The examples are hand-written for this illustration.")}</small>
-            </>
-          )}
           {slug === "scut-metauniverse" && (
             <>
               <strong>{t("传送门如何切换场景", "How a portal changes scenes")}</strong>
@@ -90,7 +83,6 @@ const tasks = [
         </div>
       </div>
     )}
-    {video === "g1" && <div class="related"><WholeDex locale={locale} /></div>}
   </div>
 )}
 <script>
@@ -125,7 +117,6 @@ const tasks = [
   .demo figure { margin:0 }
   video { display:block; width:100%; height:auto; background:#111; border-radius:9px }
   figcaption, small { display:block; font-size:.88rem; line-height:1.55; margin-top:.75rem; color:var(--muted) }
-  .related { margin-top:1.25rem; padding:1.1rem 0; border-block:1px solid var(--line) }
   .interactive { background:var(--paper-2); padding:1rem; display:grid; grid-template-columns:38% 1fr; gap:1.2rem; align-items:center; border:1px solid var(--line); border-radius:10px }
   .art img { display:block; width:100%; max-height:260px; object-fit:contain; background:white; border-radius:7px }
   .controls { min-width:0; font-size:1rem; line-height:1.55 }

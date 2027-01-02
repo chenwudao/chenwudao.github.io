@@ -1,11 +1,11 @@
 ---
-title: "G1 受到侧推后，还能跑完全程吗？"
+title: "课程项目 · RunAhead G1 受到侧推后，还能跑完全程吗？"
 description: "回放 MuJoCo 中的恢复动作，对照同一批 500 条赛道上的完赛、跌倒与出界记录。"
 pubDate: 2027-01-02T00:37:00+08:00
 updatedDate: 2027-01-02T11:02:00+08:00
 lang: zh
 repoUrl: https://github.com/chenwudao/RunAhead-G1
-repoLabel: RunAhead G1
+repoLabel: 课程项目 · RunAhead G1
 ---
 
 ## 读懂回放

@@ -205,35 +205,36 @@ const personJson = {
           </article>
           <article class="publication manuscript" id="is-attack">
             <div class="paper-meta">
-              <h3 lang="en">IS-Attack</h3>
+              <a class="trial" href={localize("/blog/vision-encoder-evaluation/", locale)}><img src="/media/is-attack.png" alt={t("IS-Attack 方法框架图", "IS-Attack framework")} loading="lazy" />IS-Attack</a>
               <p class="venue">{t("第一作者 · 研究论文", "First Author · Research Manuscript")}</p>
             </div>
             <div>
-              <h4 class="paper-title">{t("多模态大模型的视觉编码器鲁棒性", "Vision encoder robustness in multimodal large language models")}</h4>
+              <h3 class="paper-title" lang="en">IS-Attack: Residual Inversion for Gray-Box Attacks on LVLM Vision Encoders</h3>
               <p>{t("视觉特征受到干扰时，模型会漏掉图像细节，还是会描述并不存在的物体？我在三种开源多模态大模型上比较了六种视觉编码器配置，分别评估图像描述、视觉问答和物体幻觉。", "When visual features are perturbed, does a model miss details or describe objects that are absent? I compared six vision encoder configurations across three open multimodal models, evaluating image captioning, visual question answering and object hallucination separately.")}</p>
               <div class="links">
-                <a class="line-link" href={localize("/blog/vision-encoder-evaluation/", locale)}>{t("评测任务图解 →", "Explore the evaluation tasks →")}</a>
+                <a class="line-link" href="https://github.com/chenwudao/IS-Attack">{t("核心代码", "Core code")}</a>
+                <a class="line-link" href={localize("/blog/vision-encoder-evaluation/", locale)}>{t("方法框架与示例 →", "Method and example →")}</a>
               </div>
-              <p class="availability-note">{t("论文与代码暂未公开。", "The manuscript and code are not public.")}</p>
+              <p class="availability-note">{t("已公开特征层实现与 CPU 测试，论文暂未公开。", "The feature-level implementation and CPU checks are public. The manuscript remains private.")}</p>
             </div>
           </article>
         </div>
       </section>
       <section id="projects" class="section" aria-labelledby="projects-title">
         <h2 id="projects-title">{t("项目选摘", "Selected projects")}</h2>
-        <div class="g1">
-          <article id="runahead">
-            <h3>RunAhead G1 · {t("奔跑恢复仿真", "Running recovery in simulation")}</h3>
+        <WholeDex locale={locale} />
+        <article class="g1" id="runahead">
+          <div>
+            <h3>RunAhead G1 · {t("课程项目 · MuJoCo 仿真", "Course project · MuJoCo simulation")}</h3>
             <p>{t("在同一批 500 条 MuJoCo 赛道上比较两版控制器。V15 比 V5 多完赛 22 条，二者共同完赛时 V15 稍慢。", "I compared two controllers on 500 paired MuJoCo courses. V15 finished 22 more courses than V5 and ran slightly slower on the courses both finished.")}</p>
-            <video controls playsinline preload="none" width="1280" height="720" poster="/media/g1.png" src="/media/g1.mp4" aria-label={t("G1 仿真侧推恢复回放", "G1 simulation replay after a sideways push")}></video>
             <div class="links">
               <a class="line-link" href="https://github.com/chenwudao/RunAhead-G1">{t("代码", "Code")}</a>
               <a class="line-link" href={localize("/blog/runahead-g1/", locale)}>{t("仿真记录 →", "Simulation notes →")}</a>
               <a class="line-link" href="/media/joints.html">{t("关节回放 →", "Joint replay (中文) →")}</a>
             </div>
-          </article>
-          <WholeDex locale={locale} />
-        </div>
+          </div>
+          <video controls playsinline preload="none" width="1280" height="720" poster="/media/g1.png" src="/media/g1.mp4" aria-label={t("G1 仿真侧推恢复回放", "G1 simulation replay after a sideways push")}></video>
+        </article>
         <div class="rows fieldwork">
           <article class="row">
             <div class="when">{t("2025 年 10 月至今", "Oct 2025 – present")}</div>

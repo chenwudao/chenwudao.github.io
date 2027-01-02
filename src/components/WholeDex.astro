@@ -1,39 +1,47 @@
 ---
 import type { Locale } from "../lib/locale";
 interface Props { locale: Locale }
-const { locale } = Astro.props;
-const t = (zh: string, en: string) => locale === "zh" ? zh : en;
-const source = "https://zihengxu-xukespear.github.io";
-const project = source + "/research/psi0/#demo";
+const t = (zh: string, en: string) => Astro.props.locale === "zh" ? zh : en;
+const projects = [
+  {
+    id: "wholedex",
+    title: t("WholeDex · G1 全身灵巧操作", "WholeDex · Whole-body manipulation"),
+    description: t("G1 抓起茄子，越过盒沿，再松开手指。视觉语言动作模型协调手指、手臂与躯干，让机器人在转腕和前伸时保持抓握。", "A Unitree G1 lifts an eggplant over the rim of a box. A vision-language-action policy coordinates the fingers, arm and torso to maintain the grasp as the wrist turns."),
+  },
+  {
+    id: "foredex",
+    title: t("ForeDex · 肌电遥操作", "ForeDex · Hand teleoperation"),
+    description: t("操作者佩戴前臂肌电臂环和腕部追踪器，通过手腕与手指动作控制机械臂和灵巧手，在指尖捏取和整手抓握间切换。", "An armband measures forearm muscle activity while a tracker follows the wrist. The operator switches between fingertip pinches and whole-hand grasps without wearing a glove."),
+  },
+];
 ---
-
-<section id="wholedex" aria-labelledby="wholedex-title">
-  <div class="caption">
-    <h3 id="wholedex-title">WholeDex · {t("G1 真机操作", "Physical G1")}</h3>
-    <p class="credit">{t("与 Ziheng Xu 合作", "In collaboration with Ziheng Xu")}</p>
-    <p>{t(
-      "抓起茄子后，G1 要越过盒沿再松手。我们研究如何让视觉语言动作模型协调手指、手臂与躯干，在转腕和前伸时保持抓握。",
-      "To move an eggplant into a box, the G1 must keep its grip as it reaches over the rim. We study how a vision-language-action policy coordinates the fingers, arm and torso during the reach."
-    )}</p>
-    <a href={project} target="_blank" rel="noopener noreferrer">{t("项目与视频来源", "Project and video source")} · Ziheng Xu ↗</a>
+<div class="manipulation">
+  {projects.map(({ id, title, description }) => (
+    <article id={id}>
+      <video controls playsinline preload="none" width="720" height="1280" poster={"/media/"+id+".jpg"} src={"/media/"+id+".mp4"} aria-label={title}></video>
+      <div>
+        <h3>{title}</h3>
+        <p>{description}</p>
+        <a class="line-link" href={"/media/"+id+".mp4"}>{t("真机演示", "Real-robot demo")} ↗</a>
+      </div>
+    </article>
+  ))}
+</div>
+<article id="flowrua">
+  <img src="/media/flowrua.gif" loading="lazy" alt={t("PiPER 根据语音纠正先放绿色积木，再放蓝色积木", "PiPER changes the order of two blocks after a spoken correction")} />
+  <div>
+    <h3>FlowRUA · {t("语音交互机械臂", "Voice-guided manipulation")}</h3>
+    <p>{t("“等一下，先放绿色，再放蓝色。”当操作者改变主意时，PiPER 暂停当前动作，听取新指令，再调整积木的摆放顺序。", "“Wait, green first, then blue.” When the operator interrupts, PiPER pauses the current action and changes the order in which it places the blocks.")}</p>
+    <a class="line-link" href="https://github.com/chenwudao/FlowRUA">{t("代码与演示", "Code and demos")} ↗</a>
   </div>
-  <video controls playsinline preload="none" width="720" height="1280"
-    poster={source + "/assets/psi0/transfer.jpg?v=21s"}
-    src={source + "/assets/psi0/g1-pick-place.mp4?v=21s"}
-    aria-label={t("WholeDex 真机录像，宇树 G1 用右手将茄子放入盒中", "WholeDex real-robot demo of a Unitree G1 placing an eggplant in a box")}>
-    <a href={project}>{t("打开原始录像", "Watch the original recording")}</a>
-  </video>
-</section>
+</article>
 <style>
-  #wholedex { display:grid; grid-template-columns:minmax(0,1fr) minmax(160px,40%); gap:1.2rem; align-items:center; min-width:0 }
-  .caption { font:inherit; color:var(--muted); letter-spacing:normal; line-height:1.65; font-size:.96rem }
-  .caption h3 { margin:0; font:600 1.14rem/1.4 var(--body,var(--sans)); letter-spacing:normal; color:var(--navy,var(--ink)) }
-  .caption p { margin:.7rem 0 }
-  .caption .credit { color:var(--blue,var(--teal)); margin-top:.35rem; font-size:.93rem; font-weight:600 }
-  .caption a { font-weight:600; font-size:.89rem }
-  video { display:block; width:100%; max-width:16rem; height:auto; justify-self:center; border-radius:9px; background:#132237 }
-  @media(max-width:560px) {
-    #wholedex { grid-template-columns:1fr; gap:1rem }
-    video { max-width: min(100%, 15rem) }
-  }
+  .manipulation,article{display:grid;align-items:center;gap:22px}
+  .manipulation{grid-template-columns:1fr 1fr;gap:38px}
+  article{grid-template-columns:39% 1fr;scroll-margin-top:6rem}
+  video,img{display:block;width:100%;height:auto;border-radius:9px;background:#142238}
+  p{margin:.8rem 0;color:var(--muted);line-height:1.7}
+  #flowrua{margin-top:30px;padding:28px 0;border-block:1px solid var(--line);gap:5%}
+  @media(max-width:970px){.manipulation{grid-template-columns:1fr}article{grid-template-columns:min(36%,190px) 1fr}}
+  @media(max-width:560px){article,#flowrua{grid-template-columns:1fr;gap:14px}video{max-width:225px;justify-self:center}}
 </style>
