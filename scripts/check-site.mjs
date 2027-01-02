@@ -16,6 +16,10 @@ const feed = read("rss.xml");
 for (const lang of localized) {
   const home = read(lang + "index.html");
   const list = read(lang + "blog/index.html");
+  const credit = lang ? "(Collaboration)" : "(合作)";
+  for (const name of ["WholeDex", "ForeDex", "FlowRUA"]) {
+    assert.ok(home.includes(name + " " + credit), "Missing collaboration label on " + name);
+  }
   for (const slug of slugs) {
     const route = lang + "blog/" + slug + "/";
     const post = read(route + "index.html");
@@ -39,6 +43,7 @@ for (const lang of localized) {
       }
     }
     if (slug === "wholedex" || slug === "foredex") {
+      assert.ok(post.includes(credit) && post.includes("Ziheng Xu"), "Missing credit on " + route);
       const repo = slug === "wholedex" ? "WholeDex" : "ForeDex";
       for (const html of [home, post]) {
         assert.ok(html.includes("https://github.com/chenwudao/" + repo));

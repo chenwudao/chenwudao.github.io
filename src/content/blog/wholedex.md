@@ -1,11 +1,13 @@
 ---
-title: "WholeDex 如何让 G1 越过盒沿再松手？"
+title: "WholeDex 如何让 G1 越过盒沿再松手？ (合作)"
 description: "沿着一次完整的茄子抓放，观察指尖接触、转腕和躯干姿态怎样配合。"
 pubDate: 2027-01-02T11:34:00+08:00
 lang: zh
 repoLabel: WholeDex
 repoUrl: https://github.com/chenwudao/WholeDex
 ---
+
+本项目与 Ziheng Xu 合作完成。
 
 ## 抓住之后，难点才开始
 

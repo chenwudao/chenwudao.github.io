@@ -1,11 +1,13 @@
 ---
-title: "WholeDex and the moment a G1 should let go"
+title: "WholeDex and the moment a G1 should let go (Collaboration)"
 description: "Follow a single eggplant transfer through the reach, wrist turn and release, then trace the two control streams behind it."
 pubDate: 2027-01-02T11:34:00+08:00
 lang: en
 repoLabel: WholeDex
 repoUrl: https://github.com/chenwudao/WholeDex
 ---
+
+A joint project with Ziheng Xu.
 
 ## When a good release looks like a slip
 

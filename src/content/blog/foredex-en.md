@@ -1,11 +1,13 @@
 ---
-title: "How ForeDex reads finger motion from the forearm"
+title: "How ForeDex reads finger motion from the forearm (Collaboration)"
 description: "Trace eight channels of muscle activity to the Linker Hand L20 and compare precision pinches with power grasps across operators."
 pubDate: 2027-01-02T11:33:00+08:00
 lang: en
 repoLabel: ForeDex
 repoUrl: https://github.com/chenwudao/ForeDex
 ---
+
+A joint project with Ziheng Xu.
 
 ## Reaching and shaping the hand
 

@@ -6,16 +6,17 @@ const t = (zh: string, en: string) => locale === "zh" ? zh : en;
 const projects = [
   {
     id: "wholedex", repo: "WholeDex",
-    title: t("WholeDex · G1 全身灵巧操作", "WholeDex · Whole-body manipulation"),
+    title: t("WholeDex (合作) · G1 全身灵巧操作", "WholeDex (Collaboration) · Whole-body manipulation"),
     description: t("G1 抓起茄子，越过盒沿，再松开手指。视觉语言动作模型协调手指、手臂与躯干，让机器人在转腕和前伸时保持抓握。", "A Unitree G1 lifts an eggplant over the rim of a box. A vision-language-action policy coordinates the fingers, arm and torso to maintain the grasp as the wrist turns."),
   },
   {
     id: "foredex", repo: "ForeDex",
-    title: t("ForeDex · 肌电遥操作", "ForeDex · Hand teleoperation"),
+    title: t("ForeDex (合作) · 肌电遥操作", "ForeDex (Collaboration) · Hand teleoperation"),
     description: t("操作者佩戴前臂肌电臂环和腕部追踪器，通过手腕与手指动作控制机械臂和灵巧手，在指尖捏取和整手抓握间切换。", "An armband measures forearm muscle activity while a tracker follows the wrist. The operator switches between fingertip pinches and whole-hand grasps without wearing a glove."),
   },
 ];
 ---
+<p class="collaborator">{t("合作伙伴", "Project collaborator")} · Ziheng Xu</p>
 <div class="manipulation">
   {projects.map(({ id, title, description, repo }) => (
     <article id={id}>
@@ -38,12 +39,13 @@ const projects = [
 <article id="flowrua">
   <img src="/media/flowrua.gif" loading="lazy" alt={t("PiPER 根据语音纠正先放绿色积木，再放蓝色积木", "PiPER changes the order of two blocks after a spoken correction")} />
   <div>
-    <h3>FlowRUA · {t("语音交互机械臂", "Voice-guided manipulation")}</h3>
+    <h3>FlowRUA {t("(合作)", "(Collaboration)")} · {t("语音交互机械臂", "Voice-guided manipulation")}</h3>
     <p>{t("“等一下，先放绿色，再放蓝色。”当操作者改变主意时，PiPER 暂停当前动作，听取新指令，再调整积木的摆放顺序。", "“Wait, green first, then blue.” When the operator interrupts, PiPER pauses the current action and changes the order in which it places the blocks.")}</p>
     <a class="line-link" href="https://github.com/chenwudao/FlowRUA">{t("代码与演示", "Code and demos")} ↗</a>
   </div>
 </article>
 <style>
+  .collaborator { margin:0 0 20px; color:var(--blue); font-weight:600 }
   .manipulation,article{display:grid;align-items:center;gap:22px}
   .manipulation{grid-template-columns:1fr 1fr;gap:38px}
   article{grid-template-columns:39% 1fr;scroll-margin-top:6rem}
